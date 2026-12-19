@@ -21,7 +21,7 @@ The first release recreates today's home and About pages with a layout that work
 | Images | Astro `Picture` with AVIF and WebP, formats confirmed by visual comparison | Automatic `srcset`, sizes, width and height |
 | Animations | Muted, looping `<video>` (MP4 and WebM) instead of GIF | Several times smaller; recommended by Lighthouse |
 | Font | Scenery trial via locally installed fonts for development, licensed WOFF2 via Astro Fonts API for publication | Match the intended typography locally while awaiting the web license |
-| Runtime | Node 24 LTS, exact version pinned; npm, exact version pinned | Identical local and CI builds |
+| Runtime | Node 26 LTS (`26.15.1`), npm (`11.21.3`), both pinned | Identical local and CI builds |
 | Repository | Public GitHub repository, `main` is production, work on branches | Keep the current visibility and source-control workflow |
 | Hosting | Cloudflare Workers with static assets, Free plan | Cloudflare's recommended product for new static sites; static requests are free and unlimited |
 | CI/CD | Cloudflare Workers Builds (Git integration) | Build and deploy on push, previews for branches, no tokens in GitHub |
@@ -110,7 +110,7 @@ Use `Images/` as the working source for all 44 gallery assets. The original 56 f
 **Result:** an Astro project on a branch that builds, is formatted and type-checks.
 
 1. **Branch.** `git switch -c astro-migration`. Keep `main` deployable; merge when the scaffold works.
-2. **Node and npm, pinned.** Install Node 24 LTS (for example `nvm install 24`). Put the **exact** version in `.nvmrc` (for example `24.x.y`, not just `24`), and set `"packageManager": "npm@<exact version>"` in `package.json`. Keep the starters' `"engines": { "node": ">=22.23.4" }`, which is Astro 7's minimum. Commit `package-lock.json`. Cloudflare's build image reads `.nvmrc`, so local and CI builds match.
+2. **Node and npm, pinned.** Use Node 26 LTS. Pin `26.15.1` in `.nvmrc` and set `"packageManager": "npm@11.21.3"` in `package.json` to match the verified local installation. Albert uses `fnm` (`fnm install` and `fnm use` from the repository root), and Miquel uses Homebrew. Both should check their installed versions with `node --version` and `npm --version`. Keep the starters' `"engines": { "node": ">=22.23.4" }`, which is Astro 7's minimum. Commit `package-lock.json`. Cloudflare's build image reads `.nvmrc` and `packageManager`, so local and CI builds match.
 3. **Install Astro manually** in the existing folder, mirroring the two `npm create astro@latest` starters Albert generated on 2026-12-19 (`~/Desktop/astro-basic`, the minimal template, and `~/Desktop/astro-blog`, the blog template, both on Astro 7.5.2). Installing by hand keeps the README and Git history and avoids the CLI's non-empty-folder check. Use the starters' versions:
 
    ```sh
@@ -142,6 +142,7 @@ Use `Images/` as the working source for all 44 gallery assets. The original 56 f
    {
      "private": true,
      "type": "module",
+     "packageManager": "npm@11.21.3",
      "engines": { "node": ">=22.23.4" },
      "scripts": {
        "dev": "astro dev",
@@ -441,7 +442,7 @@ The only moment of possible downtime is between deleting the Readymag records an
 
 Update `README.md` so either of you can work on the site without this plan:
 
-- Setup: install the pinned Node version, `npm ci`, `npm run dev`.
+- Setup: verify the pinned Node and npm versions with `node --version` and `npm --version`, then run `npm ci` and `npm run dev`.
 - How to add, replace or reorder a home tile: web-ready export settings, normalized file naming and source-to-output mapping, alt text, and the ffmpeg commands and crop settings for animations.
 - Checks before committing: `npm run check`, `npm run format:check`, `npm run build`.
 - Publishing: branch, push, review the preview URL (send it to Miquel), merge to `main`.
