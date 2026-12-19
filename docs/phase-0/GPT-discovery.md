@@ -21,15 +21,15 @@ The inventory records left-to-right, top-to-bottom order, source names and dimen
 
 Both newly supplied files match the corresponding live gallery tiles visually. They are in `../assets/Images/`. The 56 earlier media files in `Images/` and `MaterialAlta/` had been verified byte-identical. The duplicate `MaterialAlta/` folder was removed from the workspace during this update, so `Images/` is now the sole source folder, containing all 58 distinct media files. All 44 launch source paths have been verified there.
 
-| Original tile | Artwork | First-release decision |
-| ---: | --- | --- |
-| 4 | Ver Aguas green line drawing | Include `Images/miquelvila-packaging-veraguas.png` (1410 × 1896 px; no embedded colour profile). |
-| 13 | Nine-panel Peace lettering collage | Include `Images/miquelvila-lettering-poster-peace.jpg`, the four-panel composition explicitly approved by Albert. |
-| 22 | Ver Aguas bottle photograph | Include `Images/miquelvila-packaging-veraguas2.jpg` (3024 × 4032 px; Display P3 profile). |
-| 24 | Honeymoon Updates / Moments of love | Defer. |
-| 45 | Red room with pendant lamps and a table | Defer. |
-| 46 | Final curs DJs del Clap / Petxines | Defer. |
-| 47 | 3WA Oporto/PT 2020 002 | Defer. |
+| Original tile | Artwork                                 | First-release decision                                                                                            |
+| ------------: | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+|             4 | Ver Aguas green line drawing            | Include `Images/miquelvila-packaging-veraguas.png` (1410 × 1896 px; no embedded colour profile).                  |
+|            13 | Nine-panel Peace lettering collage      | Include `Images/miquelvila-lettering-poster-peace.jpg`, the four-panel composition explicitly approved by Albert. |
+|            22 | Ver Aguas bottle photograph             | Include `Images/miquelvila-packaging-veraguas2.jpg` (3024 × 4032 px; Display P3 profile).                         |
+|            24 | Honeymoon Updates / Moments of love     | Defer.                                                                                                            |
+|            45 | Red room with pendant lamps and a table | Defer.                                                                                                            |
+|            46 | Final curs DJs del Clap / Petxines      | Defer.                                                                                                            |
+|            47 | 3WA Oporto/PT 2020 002                  | Defer.                                                                                                            |
 
 [Initial seven-artwork reference sheet](GPT-missing-or-different-assets.jpg) (historical snapshot before Miquel's decision).
 
@@ -99,12 +99,12 @@ Additional text under this section: `During 2025 Miquel Vila was the Type Design
 
 The public Readymag configuration registers `Scenery` as custom font `custom_193040`, and publishes two WOFF definitions (400 normal and 400 italic). Their embedded OpenType name tables identify them as follows:
 
-| File source | Embedded family and style |
-| --- | --- |
+| File source               | Embedded family and style        |
+| ------------------------- | -------------------------------- |
 | Current site WOFF, normal | Scenery Unlicensed Trial Regular |
-| Current site WOFF, italic | Scenery Unlicensed Trial Italic |
-| Archive OTF, normal | Scenery Unlicensed Trial Regular |
-| Archive OTF, italic | Scenery Unlicensed Trial Italic |
+| Current site WOFF, italic | Scenery Unlicensed Trial Italic  |
+| Archive OTF, normal       | Scenery Unlicensed Trial Regular |
+| Archive OTF, italic       | Scenery Unlicensed Trial Italic  |
 
 All report version 1.000 and Formagari copyright metadata. The live font tables are not byte-identical to the local OTF tables, consistent with differently packaged web exports. This verifies the actual trial family and styles currently served, but cannot establish whether Miquel separately holds a paid license.
 
@@ -114,18 +114,18 @@ Formagari's [Scenery page](https://formagari.com/typefaces/scenery) offers web l
 
 HTTP requests on both hostnames resolve over HTTPS. Both HTTPS root hostnames currently serve a 200 response directly, while canonical metadata and sitemap URLs identify `www.miquelvila.cc` as preferred. Preserve `www` as canonical and redirect the alternate hostname, subject to Miquel's final preference.
 
-| Requested URL | Observed final URL and status |
-| --- | --- |
-| `https://www.miquelvila.cc/` | Same, 200 |
-| `https://miquelvila.cc/` | Same, 200 |
-| `https://www.miquelvila.cc/1/` | `https://miquelvila.cc/`, 200 after one redirect |
-| `https://www.miquelvila.cc/about/` | Same, 200 |
-| `https://www.miquelvila.cc/about` | `https://miquelvila.cc/about/`, 200 after one redirect |
-| `https://www.miquelvila.cc/p31102495/` | `https://miquelvila.cc/about/`, 200 after one redirect |
-| An unknown path | Redirects to the apex home, 200. Implement a proper 404 in Astro as planned. |
-| `/robots.txt` | 200, references `/sitemap.xml` |
-| `/sitemap.xml` | 200, lists the two canonical pages |
-| `/sitemap-index.xml` | 404 |
+| Requested URL                          | Observed final URL and status                                                |
+| -------------------------------------- | ---------------------------------------------------------------------------- |
+| `https://www.miquelvila.cc/`           | Same, 200                                                                    |
+| `https://miquelvila.cc/`               | Same, 200                                                                    |
+| `https://www.miquelvila.cc/1/`         | `https://miquelvila.cc/`, 200 after one redirect                             |
+| `https://www.miquelvila.cc/about/`     | Same, 200                                                                    |
+| `https://www.miquelvila.cc/about`      | `https://miquelvila.cc/about/`, 200 after one redirect                       |
+| `https://www.miquelvila.cc/p31102495/` | `https://miquelvila.cc/about/`, 200 after one redirect                       |
+| An unknown path                        | Redirects to the apex home, 200. Implement a proper 404 in Astro as planned. |
+| `/robots.txt`                          | 200, references `/sitemap.xml`                                               |
+| `/sitemap.xml`                         | 200, lists the two canonical pages                                           |
+| `/sitemap-index.xml`                   | 404                                                                          |
 
 Preserve the current `/sitemap.xml` URL through a redirect to Astro's new sitemap index, and reference the new sitemap in `robots.txt`. Preserve the legacy page paths and use one explicit canonical hostname. Page titles are `Miquel Vila` and `Miquel Vila — About`. Both pages share the meta description from the first biography sentence and paragraph; use separate correct page URLs in canonical and social metadata. The original About Open Graph URL still references its legacy numeric path, which can be corrected in the new site.
 
@@ -133,12 +133,12 @@ Preserve the current `/sitemap.xml` URL through a redirect to Astro's new sitema
 
 Measured on 19 December 2026 with locally available Lighthouse 13.4.1 and installed Chrome, using three fresh browser runs for each page/profile. Default simulated mobile profile is 412 × 823 CSS px at 1.75 DPR, 150 ms RTT, 1638.4 Kbps and 4× CPU slowdown. Desktop preset is 1350 × 940 CSS px, DPR 1, 40 ms RTT and 10240 Kbps. These are lab metrics and can vary between tools and conditions.
 
-| Page / profile | Performance median (runs) | Accessibility | Best practices | SEO | LCP (s) | CLS | TBT (ms) | Transferred (MB, decimal) | Requests |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Home / mobile | 55 (55, 55, 55) | 85 | 100 | 92 | 34.09 | 0 | 81 | 18.50 | 293 |
-| Home / desktop | 55 (55, 64, 55) | 85 | 100 | 92 | 11.34 | 0 | 0 | 19.30 | 293 |
-| About / mobile | 54 (54, 54, 54) | 75 | 100 | 85 | 23.46 | 0 | 143 | 2.16 | 247 |
-| About / desktop | 57 (57, 56, 57) | 75 | 100 | 85 | 6.83 | 0 | 0 | 2.18 | 247 |
+| Page / profile  | Performance median (runs) | Accessibility | Best practices | SEO | LCP (s) | CLS | TBT (ms) | Transferred (MB, decimal) | Requests |
+| --------------- | ------------------------- | ------------: | -------------: | --: | ------: | --: | -------: | ------------------------: | -------: |
+| Home / mobile   | 55 (55, 55, 55)           |            85 |            100 |  92 |   34.09 |   0 |       81 |                     18.50 |      293 |
+| Home / desktop  | 55 (55, 64, 55)           |            85 |            100 |  92 |   11.34 |   0 |        0 |                     19.30 |      293 |
+| About / mobile  | 54 (54, 54, 54)           |            75 |            100 |  85 |   23.46 |   0 |      143 |                      2.16 |      247 |
+| About / desktop | 57 (57, 56, 57)           |            75 |            100 |  85 |    6.83 |   0 |        0 |                      2.18 |      247 |
 
 Each metric is the median of its three runs. All 12 reports completed without runtime errors. In representative runs the home LCP is the background image for tile 2 (Ética del despiadado), and the About desktop LCP is its portrait background image. The About mobile LCP is text from the Exhibitions section, consistent with the broken narrow layout. GIFs dominate the home transfer, including the Teach younger people animation (about 5.4 MB) and the Liceu animation (about 3.3 MB). The initial background-image discovery delay, builder scripts, and missing accessible image alternatives help explain why the static rebuild should offer improvements.
 
@@ -160,17 +160,17 @@ The archive plus the CSV and contact sheet should allow reconstruction of the in
 
 The registry WHOIS identifies **Namecheap, Inc.** as registrar (IANA ID 1068), with Namecheap BasicDNS nameservers and unsigned DNSSEC. A DNS DS query returned no DS record. This suggests no existing DS needs removal, but recheck immediately before the cutover. Public DNS observations (19 December 2026):
 
-| Host | Type | Value |
-| --- | --- | --- |
-| `@` | NS | `dns1.registrar-servers.com`, `dns2.registrar-servers.com` |
-| `@` | A | `54.194.41.141` |
-| `www` | CNAME | `domains.readymag.com` |
-| `@` | MX 10 | `eforward1.registrar-servers.com`, `eforward2.registrar-servers.com`, `eforward3.registrar-servers.com` |
-| `@` | MX 15 | `eforward4.registrar-servers.com` |
-| `@` | MX 20 | `eforward5.registrar-servers.com` |
-| `@` | TXT (SPF) | `v=spf1 include:spf.efwd.registrar-servers.com ~all` |
-| `@` | TXT (Readymag verification) | `rm_verify=6064a50409` |
-| `@` | CAA | `0 issue "sectigo.com"`, `0 issue "letsencrypt.org"` |
+| Host  | Type                        | Value                                                                                                   |
+| ----- | --------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `@`   | NS                          | `dns1.registrar-servers.com`, `dns2.registrar-servers.com`                                              |
+| `@`   | A                           | `54.194.41.141`                                                                                         |
+| `www` | CNAME                       | `domains.readymag.com`                                                                                  |
+| `@`   | MX 10                       | `eforward1.registrar-servers.com`, `eforward2.registrar-servers.com`, `eforward3.registrar-servers.com` |
+| `@`   | MX 15                       | `eforward4.registrar-servers.com`                                                                       |
+| `@`   | MX 20                       | `eforward5.registrar-servers.com`                                                                       |
+| `@`   | TXT (SPF)                   | `v=spf1 include:spf.efwd.registrar-servers.com ~all`                                                    |
+| `@`   | TXT (Readymag verification) | `rm_verify=6064a50409`                                                                                  |
+| `@`   | CAA                         | `0 issue "sectigo.com"`, `0 issue "letsencrypt.org"`                                                    |
 
 No apex AAAA, apex CNAME, or `_dmarc` TXT records were returned in the public queries. The observed original apex A, TXT and MX TTLs were approximately 1800 seconds, accounting for cached responses. This is a selective public snapshot, not an authoritative zone export; it cannot enumerate all hostnames, selectors or hidden forwarding configuration. Request the complete Namecheap Advanced DNS records and snapshot the email forwarding rules before changing DNS.
 

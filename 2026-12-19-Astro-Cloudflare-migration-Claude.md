@@ -12,20 +12,20 @@ The first release is a faithful clone of today's two pages, home and About, with
 
 ### Stack
 
-| Layer | Choice | Why |
-| --- | --- | --- |
-| Framework | Astro 7 (latest 7.5.x), static output | Shared layouts, responsive images, Fonts API, content collections for future projects |
-| Client JavaScript | None | Best possible Total Blocking Time and Lighthouse score |
-| Styling | Plain CSS with custom properties, scoped in `.astro` components | Bespoke design, little CSS, no build dependency |
-| Images | Astro `Picture` component, AVIF and WebP, responsive `srcset` | Automatic sizes, width and height, lazy loading |
-| Animations | Looping muted `<video>` (MP4 and WebM) instead of GIF | Several times smaller; recommended by Lighthouse |
-| Font | Astro Fonts API, local provider, WOFF2 | Self-hosted, preloaded, fallback metrics to avoid layout shift |
-| Runtime | Node 24 LTS (Astro needs Node 22 or later) | Same version locally and on Cloudflare |
-| Repository | GitHub, `main` is production | Already in place |
-| Hosting | Cloudflare Workers with static assets | Cloudflare's recommended product for new static sites; free, unlimited static requests |
-| CI/CD | Cloudflare Workers Builds (Git integration) | Build and deploy on push, preview URLs for branches, no tokens in GitHub |
-| CLI | `cf` (Cloudflare's CLI, used by Astro's Cloudflare guide) | Local preview and deploy |
-| DNS | Cloudflare nameservers for miquelvila.cc | Required for Workers custom domains |
+| Layer             | Choice                                                          | Why                                                                                    |
+| ----------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Framework         | Astro 7 (latest 7.5.x), static output                           | Shared layouts, responsive images, Fonts API, content collections for future projects  |
+| Client JavaScript | None                                                            | Best possible Total Blocking Time and Lighthouse score                                 |
+| Styling           | Plain CSS with custom properties, scoped in `.astro` components | Bespoke design, little CSS, no build dependency                                        |
+| Images            | Astro `Picture` component, AVIF and WebP, responsive `srcset`   | Automatic sizes, width and height, lazy loading                                        |
+| Animations        | Looping muted `<video>` (MP4 and WebM) instead of GIF           | Several times smaller; recommended by Lighthouse                                       |
+| Font              | Astro Fonts API, local provider, WOFF2                          | Self-hosted, preloaded, fallback metrics to avoid layout shift                         |
+| Runtime           | Node 24 LTS (Astro needs Node 22 or later)                      | Same version locally and on Cloudflare                                                 |
+| Repository        | GitHub, `main` is production                                    | Already in place                                                                       |
+| Hosting           | Cloudflare Workers with static assets                           | Cloudflare's recommended product for new static sites; free, unlimited static requests |
+| CI/CD             | Cloudflare Workers Builds (Git integration)                     | Build and deploy on push, preview URLs for branches, no tokens in GitHub               |
+| CLI               | `cf` (Cloudflare's CLI, used by Astro's Cloudflare guide)       | Local preview and deploy                                                               |
+| DNS               | Cloudflare nameservers for miquelvila.cc                        | Required for Workers custom domains                                                    |
 
 ### Phases
 
@@ -77,6 +77,7 @@ Most of these come from Miquel. The images matter most.
    ```
 
    If the CLI refuses the folder because it is not empty, create it in a temporary folder and move everything except `.git` into the repository. Keep the existing `README.md` and update it.
+
 3. **Tooling:**
 
    ```sh
@@ -86,6 +87,7 @@ Most of these come from Miquel. The images matter most.
 
    - `.prettierrc`: `{ "plugins": ["prettier-plugin-astro"] }`
    - `package.json` scripts: add `"check": "astro check"` and `"format": "prettier --write ."`
+
 4. **Site URL.** In `astro.config.mjs`, set `site: "https://www.miquelvila.cc"` (needed for the sitemap and canonical URLs).
 5. **Editor.** Install the Astro extension for VS Code.
 6. **`.gitignore`.** Make sure it includes `dist/`, `node_modules/`, `.astro/` and `.env`.
@@ -157,6 +159,7 @@ Daily commands: `npm run dev`, `npm run build`, `npm run preview`, `npm run chec
    ```
 
    `VideoTile.astro` renders `<video autoplay muted loop playsinline preload="metadata">` with the WebM and MP4 sources, explicit `width` and `height`, and a poster run through `getImage()` (WebP). The third tile in the first row is animated: give its poster `priority` treatment (eager, high fetch priority) and check that LCP stays under target.
+
 8. **About page.** Bio paragraph, Instagram and email links, the portrait (`Picture`, small, lazy), and the four lists as `<section>`s with `<h2>` headings in a grid: 4 columns on desktop, 2 on tablets, 1 on phones. Keep the italic sub-headings and plain entries as they are now.
 9. **404 page.** Same layout, a short message and a link home.
 10. **Redirects.** `public/_redirects`:
@@ -173,15 +176,15 @@ Daily commands: `npm run dev`, `npm run build`, `npm run preview`, `npm run chec
 
 **Target:** 100 in all four Lighthouse categories on mobile, for both pages. Test the production build (`npm run build` and `npm run preview`) in a private Chrome window, never the dev server.
 
-| Check | Target | How the stack meets it |
-| --- | --- | --- |
-| Largest Contentful Paint (mobile) | under 2.0 s | First row `priority`, AVIF, small `srcset` candidates |
-| Cumulative Layout Shift | 0 | Width and height on every image and video; font fallback metrics |
-| Total Blocking Time | 0 ms | No client JavaScript |
-| Home page weight on first load | under 1.5 MB | Lazy loading below the fold; GIFs replaced by video |
-| Accessibility | 100 | Alt text, `lang`, contrast, visible focus styles |
-| Best Practices | 100 | HTTPS, no console errors, correct image aspect ratios |
-| SEO | 100 | Title, description, canonical URL, sitemap, `robots.txt` |
+| Check                             | Target       | How the stack meets it                                           |
+| --------------------------------- | ------------ | ---------------------------------------------------------------- |
+| Largest Contentful Paint (mobile) | under 2.0 s  | First row `priority`, AVIF, small `srcset` candidates            |
+| Cumulative Layout Shift           | 0            | Width and height on every image and video; font fallback metrics |
+| Total Blocking Time               | 0 ms         | No client JavaScript                                             |
+| Home page weight on first load    | under 1.5 MB | Lazy loading below the fold; GIFs replaced by video              |
+| Accessibility                     | 100          | Alt text, `lang`, contrast, visible focus styles                 |
+| Best Practices                    | 100          | HTTPS, no console errors, correct image aspect ratios            |
+| SEO                               | 100          | Title, description, canonical URL, sitemap, `robots.txt`         |
 
 Also check:
 
@@ -228,6 +231,7 @@ After Phase 4, run [PageSpeed Insights](https://pagespeed.web.dev/) against the 
    ```
 
    Video files aren't fingerprinted, so give a changed video a new file name.
+
 7. **Verify.** Push a small change to a branch, check its preview URL, merge to `main`, and confirm production updates within a few minutes.
 
 ## 8. Phase 5: Domain and DNS cutover

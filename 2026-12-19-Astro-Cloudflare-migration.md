@@ -13,32 +13,32 @@ The first release recreates today's home and About pages with a layout that work
 
 ### Stack
 
-| Layer | Choice | Why |
-| --- | --- | --- |
-| Framework | Astro 7.5.2 (`^7.5.2`, as in the `npm create astro` starters), static output | Shared layouts, responsive images, Fonts API, content collections for future projects |
-| Client JavaScript | None, except one small script for animation playback (lazy start, reduced motion, pause) | Near-zero Total Blocking Time |
-| Styling | Plain CSS with custom properties, scoped in `.astro` components | Bespoke design, little CSS, no extra dependency |
-| Images | Astro `Picture` with AVIF and WebP, formats confirmed by visual comparison | Automatic `srcset`, sizes, width and height |
-| Animations | Muted, looping `<video>` (MP4 and WebM) instead of GIF | Several times smaller; recommended by Lighthouse |
-| Font | Scenery trial via locally installed fonts for development, licensed WOFF2 via Astro Fonts API for publication | Match the intended typography locally while awaiting the web license |
-| Runtime | Node 26 LTS (`26.15.1`), npm (`11.21.3`), both pinned | Identical local and CI builds |
-| Repository | Public GitHub repository, `main` is production, work on branches | Keep the current visibility and source-control workflow |
-| Hosting | Cloudflare Workers with static assets, Free plan | Cloudflare's recommended product for new static sites; static requests are free and unlimited |
-| CI/CD | Cloudflare Workers Builds (Git integration) | Build and deploy on push, previews for branches, no tokens in GitHub |
-| CLI and config | `cf` 1.x with `cloudflare.config.ts` | Cloudflare's recommended default CLI since `cf` 1.0 (8 December 2026); used by Astro's Cloudflare guide |
-| DNS | Cloudflare nameservers for miquelvila.cc | Required for Workers custom domains |
+| Layer             | Choice                                                                                                        | Why                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Framework         | Astro 7.5.2 (`^7.5.2`, as in the `npm create astro` starters), static output                                  | Shared layouts, responsive images, Fonts API, content collections for future projects                   |
+| Client JavaScript | None, except one small script for animation playback (lazy start, reduced motion, pause)                      | Near-zero Total Blocking Time                                                                           |
+| Styling           | Plain CSS with custom properties, scoped in `.astro` components                                               | Bespoke design, little CSS, no extra dependency                                                         |
+| Images            | Astro `Picture` with AVIF and WebP, formats confirmed by visual comparison                                    | Automatic `srcset`, sizes, width and height                                                             |
+| Animations        | Muted, looping `<video>` (MP4 and WebM) instead of GIF                                                        | Several times smaller; recommended by Lighthouse                                                        |
+| Font              | Scenery trial via locally installed fonts for development, licensed WOFF2 via Astro Fonts API for publication | Match the intended typography locally while awaiting the web license                                    |
+| Runtime           | Node 26 LTS (`26.15.1`), npm (`11.21.3`), both pinned                                                         | Identical local and CI builds                                                                           |
+| Repository        | Public GitHub repository, `main` is production, work on branches                                              | Keep the current visibility and source-control workflow                                                 |
+| Hosting           | Cloudflare Workers with static assets, Free plan                                                              | Cloudflare's recommended product for new static sites; static requests are free and unlimited           |
+| CI/CD             | Cloudflare Workers Builds (Git integration)                                                                   | Build and deploy on push, previews for branches, no tokens in GitHub                                    |
+| CLI and config    | `cf` 1.x with `cloudflare.config.ts`                                                                          | Cloudflare's recommended default CLI since `cf` 1.0 (8 December 2026); used by Astro's Cloudflare guide |
+| DNS               | Cloudflare nameservers for miquelvila.cc                                                                      | Required for Workers custom domains                                                                     |
 
 ### Phases
 
-| Phase | What it delivers |
-| --- | --- |
-| 0. Discovery and inputs | Assets from Miquel, reference screenshots, Lighthouse baseline, DNS inventory |
-| 1. Development environment | Empty Astro project on a branch that builds, formats and type-checks |
-| 2. Build the clone | Both pages in Astro, matching the desktop design, responsive |
-| 3. Performance and testing | Lighthouse and browser checks passing locally |
-| 4. Deployment | Push-to-deploy and branch previews on a `workers.dev` address |
-| 5. Domain cutover | www.miquelvila.cc served by the new site, with a rollback path |
-| 6. Documentation | README with the day-to-day workflow for Albert and Miquel |
+| Phase                      | What it delivers                                                              |
+| -------------------------- | ----------------------------------------------------------------------------- |
+| 0. Discovery and inputs    | Assets from Miquel, reference screenshots, Lighthouse baseline, DNS inventory |
+| 1. Development environment | Empty Astro project on a branch that builds, formats and type-checks          |
+| 2. Build the clone         | Both pages in Astro, matching the desktop design, responsive                  |
+| 3. Performance and testing | Lighthouse and browser checks passing locally                                 |
+| 4. Deployment              | Push-to-deploy and branch previews on a `workers.dev` address                 |
+| 5. Domain cutover          | www.miquelvila.cc served by the new site, with a rollback path                |
+| 6. Documentation           | README with the day-to-day workflow for Albert and Miquel                     |
 
 Rough effort: 15 to 25 hours of hands-on work, plus waiting time for Miquel's assets and reviews and for DNS propagation.
 
@@ -63,12 +63,12 @@ Do this while the Readymag site is still live. Discovery findings and the update
 
 Miquel's assets are available at `/Users/albert/Webs/miquelvila/assets` (`../assets` relative to the Git repository root). This is the source archive, outside the repository. An inventory on 19 December 2026 found:
 
-| Folder | Contents |
-| --- | --- |
-| `Images/` | 58 media files, including the original 56 and the two supplied Ver Aguas sources: `miquelvila-packaging-veraguas.png` and `miquelvila-packaging-veraguas2.jpg`. The duplicate `MaterialAlta/` folder is no longer present. |
-| `Portrait/` | `miquelvila-portrait-niadelfau.jpg` (2259 × 3012 px). |
-| `Tipografia/` | `for-sceneryunlicensedtrial-regular.otf` and `for-sceneryunlicensedtrial-italic.otf`. Both filenames identify trial fonts. A licensed webfont or an approved alternative is required before launch. |
-| `SVG/` | `Shuffle.ai` (Adobe Illustrator source). Inspect its purpose and obtain or export the corresponding SVG if that artwork is needed on the website. |
+| Folder        | Contents                                                                                                                                                                                                                   |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Images/`     | 58 media files, including the original 56 and the two supplied Ver Aguas sources: `miquelvila-packaging-veraguas.png` and `miquelvila-packaging-veraguas2.jpg`. The duplicate `MaterialAlta/` folder is no longer present. |
+| `Portrait/`   | `miquelvila-portrait-niadelfau.jpg` (2259 × 3012 px).                                                                                                                                                                      |
+| `Tipografia/` | `for-sceneryunlicensedtrial-regular.otf` and `for-sceneryunlicensedtrial-italic.otf`. Both filenames identify trial fonts. A licensed webfont or an approved alternative is required before launch.                        |
+| `SVG/`        | `Shuffle.ai` (Adobe Illustrator source). Inspect its purpose and obtain or export the corresponding SVG if that artwork is needed on the website.                                                                          |
 
 Use `Images/` as the working source for all 44 gallery assets. The original 56 files had been verified as byte-identical in the former duplicate `MaterialAlta/` folder. Use the `source_folder` in the gallery inventory to select each file. Keep the existing source archive available for future changes. The implementation and Cloudflare builds must use the prepared artwork committed to the repository, without absolute paths, symlinks to `../assets` or access to the archive on either collaborator's computer. Commercial font files are supplied separately through the approved private build workflow described below.
 
@@ -123,16 +123,16 @@ Use `Images/` as the working source for all 44 gallery assets. The original 56 f
 
    Use the starters' actually installed versions and verify the resulting top-level dependency versions in the portfolio's own `package-lock.json`.
 
-   | Package | Starter declaration | Initial resolved version | Why |
-   | --- | --- | --- | --- |
-   | `astro` | `^7.5.2` in both starters | `7.5.2` | Core framework. |
-   | `@astrojs/sitemap` | `^3.7.8` in `astro-blog` | `3.7.8` | Sitemap generation. |
-   | `sharp` | `^0.35.0` in `astro-blog` | `0.35.6` | Both starters resolve this version. Declare it explicitly as the blog starter does for reliable build-time image optimization. |
-   | `@astrojs/check` | Absent | `0.9.12` | Static checking. |
-   | `typescript` | Absent | `6.0.3` | `@astrojs/check@0.9.12` supports TypeScript 5 and 6. The current TypeScript 7.1.2 is outside its peer dependency range. |
-   | `prettier` | Absent | `3.10.3` | Formatting. |
-   | `prettier-plugin-astro` | Absent | `1.1.2` | Astro component formatting. |
-   | `cf` | Absent | `1.2.0` | Cloudflare build/preview/deploy tooling. |
+   | Package                 | Starter declaration       | Initial resolved version | Why                                                                                                                            |
+   | ----------------------- | ------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+   | `astro`                 | `^7.5.2` in both starters | `7.5.2`                  | Core framework.                                                                                                                |
+   | `@astrojs/sitemap`      | `^3.7.8` in `astro-blog`  | `3.7.8`                  | Sitemap generation.                                                                                                            |
+   | `sharp`                 | `^0.35.0` in `astro-blog` | `0.35.6`                 | Both starters resolve this version. Declare it explicitly as the blog starter does for reliable build-time image optimization. |
+   | `@astrojs/check`        | Absent                    | `0.9.12`                 | Static checking.                                                                                                               |
+   | `typescript`            | Absent                    | `6.0.3`                  | `@astrojs/check@0.9.12` supports TypeScript 5 and 6. The current TypeScript 7.1.2 is outside its peer dependency range.        |
+   | `prettier`              | Absent                    | `3.10.3`                 | Formatting.                                                                                                                    |
+   | `prettier-plugin-astro` | Absent                    | `1.1.2`                  | Astro component formatting.                                                                                                    |
+   | `cf`                    | Absent                    | `1.2.0`                  | Cloudflare build/preview/deploy tooling.                                                                                       |
 
    Omit the blog's `@astrojs/mdx` (8.2.0 installed) and `@astrojs/rss` (4.0.20 installed). The initial portfolio needs neither. Plain Markdown is sufficient for the later project pages, with MDX available if needed. The installed reference versions were checked against both starters' lockfiles, and registry metadata for the additional tools was verified on 2026-12-19. Use npm's ordinary caret ranges in `package.json` and commit the exact portfolio-specific lockfile. Change reference versions only if there is a concrete compatibility, security or relevant functionality reason. Recreate only the relevant starter files in the existing repository. Its Git history, README and migration documents are retained. The starters remain read-only references, and the portfolio and CI builds must be independently reproducible from the committed source and authorized build-time assets.
 
@@ -160,7 +160,7 @@ Use `Images/` as the working source for all 44 gallery assets. The original 56 f
 
 5. **Config files:**
    - `tsconfig.json` copied from the starters: `{ "extends": "astro/tsconfigs/strict", "include": [".astro/types.d.ts", "**/*"], "exclude": ["dist"] }`
-   - `.prettierrc` with `{ "plugins": ["prettier-plugin-astro"] }`, and a `.prettierignore` for `dist/`, media and the plan documents
+   - `.prettierrc` with `{ "plugins": ["prettier-plugin-astro"] }`, and a `.prettierignore` for generated directories, installed dependencies and `package-lock.json`
    - `.gitignore`: start from the starters' file (`dist/`, `.astro/`, `node_modules/`, npm/yarn/pnpm logs, `.env`, `.env.production`, `.DS_Store`, `.idea/`) and add `.cloudflare/` (where `cf` writes build output and local state), `.env*` and the designated licensed-font staging directory (`src/assets/fonts/`). Keep the trial fonts exclusively in the external archive and locally installed font libraries.
 6. **Astro config:**
 
@@ -266,6 +266,7 @@ This follows the starters' layout: `astro-basic` for the page shell (`layouts/La
      ```
 
      If an animation needs transparency, H.264 can't carry it: use animated WebP (or VP9 with alpha) for that piece instead. Compare each result with the original GIF for speed, colour, legibility and loop point, and have Miquel approve a few on a phone and on desktop.
+
    - **Markup.** `VideoTile.astro` renders `<video muted loop playsinline preload="none" loading="lazy">` with WebM and MP4 sources, explicit `width` and `height`, and a poster generated with `getImage()` (WebP). `preload="metadata"` with `autoplay` does not stop off-screen videos from downloading, so off-screen videos must not autoplay from the start.
    - **Playback script** (`motion.ts`, a few dozen lines, loaded as a module):
      - An `IntersectionObserver` autoplays each video when it enters the viewport and pauses it when it leaves, without requiring hover or tap. This also limits how many videos decode at once.
@@ -297,14 +298,14 @@ Locally, run Lighthouse on the production build (`npm run build`, then `npm run 
 
 Run each page three times, on mobile and desktop, with the same settings as the baseline, and use the median.
 
-| Metric | Aim | Acceptance threshold |
-| --- | --- | --- |
-| Performance (mobile and desktop) | 100 | 95 or higher, repeatably |
-| Accessibility, Best Practices, SEO | 100 | 100 |
-| Largest Contentful Paint (mobile) | under 2.0 s | 2.5 s or less |
-| Cumulative Layout Shift | 0 | 0.1 or less |
-| Total Blocking Time | 0 ms | 200 ms or less |
-| Home page transfer before scrolling (mobile) | under 1 MB | agreed with Miquel if a piece needs more fidelity |
+| Metric                                       | Aim         | Acceptance threshold                              |
+| -------------------------------------------- | ----------- | ------------------------------------------------- |
+| Performance (mobile and desktop)             | 100         | 95 or higher, repeatably                          |
+| Accessibility, Best Practices, SEO           | 100         | 100                                               |
+| Largest Contentful Paint (mobile)            | under 2.0 s | 2.5 s or less                                     |
+| Cumulative Layout Shift                      | 0           | 0.1 or less                                       |
+| Total Blocking Time                          | 0 ms        | 200 ms or less                                    |
+| Home page transfer before scrolling (mobile) | under 1 MB  | agreed with Miquel if a piece needs more fidelity |
 
 Record the results next to the Readymag baseline.
 
@@ -343,19 +344,20 @@ Record the results next to the Readymag baseline.
    ```
 
    With no `domains` set, `workersDev` and `previewUrls` both default to `true`, so the site gets a `workers.dev` address and branch preview URLs. Phase 5 changes this config.
+
 2. **First deploy.** Optionally run `npx cf deploy` once by hand to see it succeed. `npx cf dev` is only Astro's dev server, so check the 404 page, redirects and headers on the deployed address instead.
 3. **Connect GitHub.** In the Cloudflare dashboard (Miquel's account): Compute, Workers & Pages, Create application, Import a repository. Install the Cloudflare GitHub app for this repository only.
 4. **Build settings.**
 
-   | Setting | Value |
-   | --- | --- |
-   | Production branch | `main` |
-   | Root directory | `/` |
-   | Build command | `npm run check && npx cf build` |
-   | Deploy command | `npx cf deploy --prebuilt` |
-   | Preview builds | On for all non-production branches |
-   | Preview command | `npx cf previews deploy` (see the note below) |
-   | Node and npm | From `.nvmrc` and `packageManager` |
+   | Setting           | Value                                         |
+   | ----------------- | --------------------------------------------- |
+   | Production branch | `main`                                        |
+   | Root directory    | `/`                                           |
+   | Build command     | `npm run check && npx cf build`               |
+   | Deploy command    | `npx cf deploy --prebuilt`                    |
+   | Preview builds    | On for all non-production branches            |
+   | Preview command   | `npx cf previews deploy` (see the note below) |
+   | Node and npm      | From `.nvmrc` and `packageManager`            |
 
    Running `astro check` in the build command means a type error stops the deploy. Check the build log once to confirm the pinned Node and npm versions were used.
 
@@ -364,6 +366,7 @@ Record the results next to the Readymag baseline.
    **Build only once on preview branches.** Workers Builds runs the build command on every branch, and `cf previews deploy` runs its own build in preview mode. As written, preview branches would build twice, which is slower but still correct. On the first preview build, check the log and pick whichever of these works with the installed `cf`:
    - `npx cf previews deploy --prebuilt`, if that flag exists, so the preview reuses the build command's output; or
    - set the build command to just `npm run check`, the deploy command to `npx cf deploy` (without `--prebuilt`), and the preview command to `npx cf previews deploy`, so each command does its own single build.
+
 5. **Previews.** New Workers use Worker Previews by default. The Workers Builds preview command defaults to `npx wrangler preview`, so replace it with `npx cf previews deploy`, which Cloudflare's build docs list for projects that use `cloudflare.config.ts` (it builds the project in preview mode and uploads a Worker Preview). Wrangler isn't needed. Each branch or pull request then gets its own preview URL.
 6. **Keep previews out of search engines.** Preview and `workers.dev` URLs are public by default. Either protect them with Cloudflare Access (free for small teams), or send `X-Robots-Tag: noindex` on those hostnames through `_headers` (check the host-pattern syntax in Cloudflare's headers docs). After the cutover, the production `workers.dev` address is turned off (Phase 5), so there is only one public copy.
 7. **Cache headers.** `public/_headers`:
@@ -376,6 +379,7 @@ Record the results next to the Readymag baseline.
    ```
 
    Video files aren't fingerprinted, so give a changed video a new file name. HTML, `robots.txt` and the sitemap keep the default revalidation.
+
 8. **Verify.** Open a small pull request, check its preview URL, merge it, and confirm production updates within a few minutes.
 
 **Exit criteria:** pushes to `main` deploy, branches produce previews, nothing else reaches production, and Readymag still serves the domain.
@@ -425,18 +429,19 @@ The only moment of possible downtime is between deleting the Readymag records an
    ```
 
    Without `previewUrls: true`, turning off `workersDev` would also turn off branch preview URLs. After the deploy, check in the dashboard that both domains are still attached, the production `workers.dev` address is off, and branch previews still work.
+
 4. **Canonical address.** Keep `www`, as today. Add a Redirect Rule from `miquelvila.cc/*` to `https://www.miquelvila.cc/${1}`, 301, keeping the query string. Test it for loops.
 5. **Test** from a clean browser and a phone on mobile data: both hostnames over HTTP and HTTPS, `/about/`, the old URLs, a missing page, the sitemap and `robots.txt`. Confirm production sends no `noindex` header. Run Lighthouse on the live domain.
 6. **Watch** for 2 or 3 days. Then disconnect the domain in Readymag and cancel the subscription. Optionally, submit the sitemap in Google Search Console.
 
 ### Rollback
 
-| Problem | What to do |
-| --- | --- |
-| A build fails | Nothing changes in production. Fix it on a branch. |
-| A deploy breaks the site | Roll back to the previous version in the Worker's Deployments view, then revert the commit so the next deploy matches. |
-| The cutover (Step B) fails | Detach the Worker custom domains in the dashboard (and revert the `domains` change if it was merged), then restore the saved Readymag records. With the lowered TTL, Readymag serves the site again within minutes. |
-| The DNS move (Step A) fails | Fix the zone with the recorded configuration, or point the registrar back to the old nameservers, keeping DNSSEC off until things are stable. |
+| Problem                     | What to do                                                                                                                                                                                                          |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A build fails               | Nothing changes in production. Fix it on a branch.                                                                                                                                                                  |
+| A deploy breaks the site    | Roll back to the previous version in the Worker's Deployments view, then revert the commit so the next deploy matches.                                                                                              |
+| The cutover (Step B) fails  | Detach the Worker custom domains in the dashboard (and revert the `domains` change if it was merged), then restore the saved Readymag records. With the lowered TTL, Readymag serves the site again within minutes. |
+| The DNS move (Step A) fails | Fix the zone with the recorded configuration, or point the registrar back to the old nameservers, keeping DNSSEC off until things are stable.                                                                       |
 
 ## 9. Phase 6: Documentation
 

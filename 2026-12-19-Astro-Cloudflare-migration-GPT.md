@@ -31,33 +31,33 @@ The About page contained a biography, contact information, an Instagram link and
 
 These observations establish the initial migration scope. The complete response-size baseline, exact original breakpoints, animation behavior, asset originals, canonical URL and current DNS configuration still need to be recorded during discovery.
 
-| Decision | Proposed approach |
-| --- | --- |
-| Canonical hostname | `https://www.miquelvila.cc`, subject to checking the existing redirect and canonical behavior. Preserve the established hostname if it differs. |
-| Canonical home path | `/`, with legacy `/1` and `/1/` redirects if these are confirmed equivalent to the home page. |
-| About path | `/about/`, with `/about` accepted and redirected consistently. |
-| Gallery layout | Reproduce the intended rhythm, image sizes, crops and ordering using CSS Grid and native CSS. Confirm the desired small-screen behavior with Miquel. |
-| Source assets | Original web-ready artwork and animation exports supplied by Miquel, with storage appropriate to their size and terms of use. |
-| Editing workflow | Git-based updates initially. Miquel reviews preview deployments before design changes go live. |
-| Cloudflare account | Prefer a project and domain owned by Miquel, with collaborator access for Albert. |
+| Decision            | Proposed approach                                                                                                                                    |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Canonical hostname  | `https://www.miquelvila.cc`, subject to checking the existing redirect and canonical behavior. Preserve the established hostname if it differs.      |
+| Canonical home path | `/`, with legacy `/1` and `/1/` redirects if these are confirmed equivalent to the home page.                                                        |
+| About path          | `/about/`, with `/about` accepted and redirected consistently.                                                                                       |
+| Gallery layout      | Reproduce the intended rhythm, image sizes, crops and ordering using CSS Grid and native CSS. Confirm the desired small-screen behavior with Miquel. |
+| Source assets       | Original web-ready artwork and animation exports supplied by Miquel, with storage appropriate to their size and terms of use.                        |
+| Editing workflow    | Git-based updates initially. Miquel reviews preview deployments before design changes go live.                                                       |
+| Cloudflare account  | Prefer a project and domain owned by Miquel, with collaborator access for Albert.                                                                    |
 
 ## 3. Selected technology stack
 
-| Layer | Technology | Purpose |
-| --- | --- | --- |
-| Build and templating | Latest stable Astro | Pre-render pages and share components and layouts. |
-| Language | Astro templates, HTML, TypeScript | Type image metadata and component interfaces. |
-| Styling | Native CSS, Grid, Flexbox and custom properties | Responsive, custom art direction and shared typography and spacing. |
-| Client interactions | Browser APIs and small TypeScript scripts as needed | Preserve existing gallery interactions with minimal download and execution costs. |
-| Images | Astro asset pipeline with its Sharp image service | Generate responsive sizes and compressed variants at build time. |
-| Animations | FFmpeg, with browser-native video or optimized animated raster formats | Retain intended motion with smaller transfers. |
-| Toolchain | Node.js 24 LTS, npm | Local development and reproducible dependency installation. |
-| Formatting and checks | Prettier, `prettier-plugin-astro`, `astro check`, TypeScript | Consistent source formatting and static validation. |
-| SEO | Astro sitemap integration | Generate a sitemap for current and future pages. |
-| Source control | Existing GitHub repository | Versioned website and deployment source. |
-| Hosting | Cloudflare Workers Static Assets, Free plan | Host the generated static HTML, CSS, fonts, images and videos. |
-| Deployment | Cloudflare Workers Builds, Wrangler | Automatically build and deploy from GitHub. |
-| Testing | Chrome DevTools, Lighthouse, browser checks | Verify behavior, visual quality and performance. |
+| Layer                 | Technology                                                             | Purpose                                                                           |
+| --------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Build and templating  | Latest stable Astro                                                    | Pre-render pages and share components and layouts.                                |
+| Language              | Astro templates, HTML, TypeScript                                      | Type image metadata and component interfaces.                                     |
+| Styling               | Native CSS, Grid, Flexbox and custom properties                        | Responsive, custom art direction and shared typography and spacing.               |
+| Client interactions   | Browser APIs and small TypeScript scripts as needed                    | Preserve existing gallery interactions with minimal download and execution costs. |
+| Images                | Astro asset pipeline with its Sharp image service                      | Generate responsive sizes and compressed variants at build time.                  |
+| Animations            | FFmpeg, with browser-native video or optimized animated raster formats | Retain intended motion with smaller transfers.                                    |
+| Toolchain             | Node.js 24 LTS, npm                                                    | Local development and reproducible dependency installation.                       |
+| Formatting and checks | Prettier, `prettier-plugin-astro`, `astro check`, TypeScript           | Consistent source formatting and static validation.                               |
+| SEO                   | Astro sitemap integration                                              | Generate a sitemap for current and future pages.                                  |
+| Source control        | Existing GitHub repository                                             | Versioned website and deployment source.                                          |
+| Hosting               | Cloudflare Workers Static Assets, Free plan                            | Host the generated static HTML, CSS, fonts, images and videos.                    |
+| Deployment            | Cloudflare Workers Builds, Wrangler                                    | Automatically build and deploy from GitHub.                                       |
+| Testing               | Chrome DevTools, Lighthouse, browser checks                            | Verify behavior, visual quality and performance.                                  |
 
 Astro will use static output. Its build generates files in `dist/`. The CDN serves those files directly. The initial site requires no Astro Cloudflare adapter, Worker entry-point script, database, CMS, paid image transformation service or JavaScript UI framework.
 
@@ -145,16 +145,16 @@ Add a TypeScript configuration extending `astro/tsconfigs/strict`, Prettier conf
 The initial `astro.config.mjs` should be similar to the following, assuming the proposed canonical hostname is confirmed in discovery.
 
 ```js
-import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
+import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: 'https://www.miquelvila.cc',
-  output: 'static',
-  trailingSlash: 'always',
+  site: "https://www.miquelvila.cc",
+  output: "static",
+  trailingSlash: "always",
   build: {
-    format: 'directory',
-    inlineStylesheets: 'auto',
+    format: "directory",
+    inlineStylesheets: "auto",
   },
   integrations: [sitemap()],
 });
@@ -326,8 +326,8 @@ Create a small version-controlled `wrangler.jsonc` at the repository root before
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+  },
 }
 ```
 
@@ -356,17 +356,17 @@ Use Cloudflare's native Git integration for CI/CD. This is separate from changin
 3. Authorize the Cloudflare GitHub app for the intended repository. Confirm Miquel and Albert have the access needed for development and operation.
 4. Use the same Worker name as the Wrangler configuration (`miquelvila`). Configure the following build settings:
 
-   | Setting | Value |
-   | --- | --- |
-   | Repository | Existing miquelvila GitHub repository |
-   | Production branch | `main` |
-   | Root directory | Repository root |
-   | Build command | `npm run check && npm run build` |
-   | Deploy command | `npx wrangler deploy` |
-   | Preview builds | Enabled |
-   | Preview command | `npx wrangler preview` |
-   | Node/npm | From `.nvmrc` and `packageManager` |
-   | Plan | Workers Free |
+   | Setting           | Value                                 |
+   | ----------------- | ------------------------------------- |
+   | Repository        | Existing miquelvila GitHub repository |
+   | Production branch | `main`                                |
+   | Root directory    | Repository root                       |
+   | Build command     | `npm run check && npm run build`      |
+   | Deploy command    | `npx wrangler deploy`                 |
+   | Preview builds    | Enabled                               |
+   | Preview command   | `npx wrangler preview`                |
+   | Node/npm          | From `.nvmrc` and `packageManager`    |
+   | Plan              | Workers Free                          |
 
 5. Workers Builds installs dependencies automatically from the Git repository. Inspect the logs to confirm the pinned Node/npm versions, lockfile usage and installed Wrangler dependency. If the standard install does not provide the required reproducibility, configure `SKIP_DEPENDENCY_INSTALL=1` and use `npm ci && npm run check && npm run build` as the build command. Use one installation mechanism.
 6. Deploy and open the assigned `*.workers.dev` URL. Use Cloudflare Access for reviewer-only environments, or configure a hostname-specific `X-Robots-Tag: noindex` if the staging URL must be publicly accessible for testing. Production pages should be indexable once the canonical custom domain is live.
@@ -385,16 +385,16 @@ Test the deployed production build on the staging hostname. Use `astro preview` 
 
 ### Test matrix
 
-| Area | Verification |
-| --- | --- |
-| Layout | Both pages at 320, 375, 390, 768, 1024, 1440 and 1920 px, including breakpoint boundaries, orientation changes and long pages. |
-| Browsers | Current Firefox, Chrome and Safari on desktop, plus Safari on iOS and Chrome on Android, using real devices where available. |
-| Gallery | Image order, crops and quality, first viewport fully presented, credits, links, animations, loop timing, responsive variants, no unintended overflow. |
-| Accessibility | Keyboard navigation, focus visibility, semantic headings, image alternatives, reduced-motion behavior, zoom and text resizing, sufficient contrast. |
-| Routing | Home, About, legacy home links, both trailing-slash forms, missing page status, external links and HTTPS/canonical redirects. |
-| SEO | Correct titles, descriptions, canonicals, social metadata, sitemap, robots behavior, and no indexing of review-only deployments. |
-| Assets | No failed requests, correct MIME types or media range responses as applicable, no unexpected runtime builder/CDN requests, correct dimensions and cache headers. |
-| Build and deployment | `npm ci`, `npm run check`, `npm run format:check`, `npm run build`, branch preview, main deployment, and Cloudflare file count/build duration. |
+| Area                 | Verification                                                                                                                                                     |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Layout               | Both pages at 320, 375, 390, 768, 1024, 1440 and 1920 px, including breakpoint boundaries, orientation changes and long pages.                                   |
+| Browsers             | Current Firefox, Chrome and Safari on desktop, plus Safari on iOS and Chrome on Android, using real devices where available.                                     |
+| Gallery              | Image order, crops and quality, first viewport fully presented, credits, links, animations, loop timing, responsive variants, no unintended overflow.            |
+| Accessibility        | Keyboard navigation, focus visibility, semantic headings, image alternatives, reduced-motion behavior, zoom and text resizing, sufficient contrast.              |
+| Routing              | Home, About, legacy home links, both trailing-slash forms, missing page status, external links and HTTPS/canonical redirects.                                    |
+| SEO                  | Correct titles, descriptions, canonicals, social metadata, sitemap, robots behavior, and no indexing of review-only deployments.                                 |
+| Assets               | No failed requests, correct MIME types or media range responses as applicable, no unexpected runtime builder/CDN requests, correct dimensions and cache headers. |
+| Build and deployment | `npm ci`, `npm run check`, `npm run format:check`, `npm run build`, branch preview, main deployment, and Cloudflare file count/build duration.                   |
 
 Confirm that `dist/` contains only files intended for publication. The HTML should include discoverable responsive media elements and each route should remain functional without JavaScript except for interactions that demonstrably require it.
 
@@ -402,16 +402,16 @@ Confirm that `dist/` contains only files intended for publication. The HTML shou
 
 Use identical lab conditions to the baseline where possible. Run three cold-load Lighthouse audits for the home page and About page on mobile and desktop, and record medians, outliers, the LCP element and detected opportunities. Prioritize the mobile home page due to its image grid and animations.
 
-| Metric | Proposed target |
-| --- | --- |
-| Lighthouse Performance | At least 95 on mobile and desktop, with 100 as an aspirational score |
-| Lighthouse Accessibility | 100 |
-| Lighthouse Best Practices | 100 |
-| Lighthouse SEO | 100 |
-| Largest Contentful Paint (LCP) | ≤ 2.5 seconds |
-| Cumulative Layout Shift (CLS) | ≤ 0.1, with near-zero preferred |
-| Interaction to Next Paint (INP) | ≤ 200 ms when sufficient real-user data is available |
-| Total Blocking Time (lab proxy) | ≤ 200 ms, preferably close to zero |
+| Metric                          | Proposed target                                                      |
+| ------------------------------- | -------------------------------------------------------------------- |
+| Lighthouse Performance          | At least 95 on mobile and desktop, with 100 as an aspirational score |
+| Lighthouse Accessibility        | 100                                                                  |
+| Lighthouse Best Practices       | 100                                                                  |
+| Lighthouse SEO                  | 100                                                                  |
+| Largest Contentful Paint (LCP)  | ≤ 2.5 seconds                                                        |
+| Cumulative Layout Shift (CLS)   | ≤ 0.1, with near-zero preferred                                      |
+| Interaction to Next Paint (INP) | ≤ 200 ms when sufficient real-user data is available                 |
+| Total Blocking Time (lab proxy) | ≤ 200 ms, preferably close to zero                                   |
 
 The Core Web Vitals thresholds apply to real-user measurements at the 75th percentile. Lighthouse is a lab test and does not directly measure real-user INP. A small portfolio may initially have insufficient field data, so use lab results and real-device interaction checks to establish readiness.
 
@@ -465,6 +465,7 @@ curl -IL https://www.miquelvila.cc/
    ```
 
    Either hostname can be bound to the same static deployment, and a Cloudflare Single Redirect rule should direct the non-canonical hostname to the canonical hostname with the path and query preserved. Configure the rule carefully to avoid redirect loops. Retain protected branch previews in Cloudflare as needed.
+
 3. Check for conflicts with the existing DNS record (Cloudflare rejects a Custom Domain on a hostname with an existing incompatible CNAME). Replace only the old website records required for the chosen cutover, keeping their recorded values available. Confirm that the Cloudflare build API token has the necessary domain permissions for a Wrangler-managed cutover. Apply the route configuration with the approved deployment during the agreed cutover window. Cloudflare provisions the required DNS records and edge TLS certificates. Verify the certificates are active for both hostnames.
 4. Test the alternate hostname redirect temporarily before selecting a permanent redirect status (301 or 308). Require HTTPS and confirm path/query preservation. Redirect old paths through the committed `_redirects` file.
 5. Ensure the canonical custom domain no longer has preview-only access restrictions or `noindex` headers. Confirm that the Workers-provided staging hostname is disabled or restricted to avoid a second public copy of the site. Ensure preview URLs still work under the intended review access.
@@ -475,12 +476,12 @@ References: [Set up a Cloudflare zone](https://developers.cloudflare.com/dns/zon
 
 ### Rollback
 
-| Situation | Recovery procedure |
-| --- | --- |
-| New Cloudflare build fails | Inspect build logs and fix the source in a branch. The current successful deployment continues serving. |
-| Application regression after deployment | Roll back to a known-good Worker version in Cloudflare's Deployments view. Then revert or correct the relevant Git commit so the next automatic deployment matches the intended state. |
-| Custom-domain cutover fails | Detach the Worker custom domains or revert the route configuration and suspend further conflicting deployments. Restore the recorded builder A/AAAA/CNAME records and prior redirect/proxy settings in the active DNS zone, then verify HTTPS on the original site. Keep unrelated records intact. |
-| Nameserver or DNSSEC failure | Resolve the zone or registrar error using the recorded configuration and Cloudflare's migration instructions. If restoring the previous nameservers is necessary, coordinate DNSSEC DS values and TTLs so they match the restored authoritative provider. |
+| Situation                               | Recovery procedure                                                                                                                                                                                                                                                                                 |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| New Cloudflare build fails              | Inspect build logs and fix the source in a branch. The current successful deployment continues serving.                                                                                                                                                                                            |
+| Application regression after deployment | Roll back to a known-good Worker version in Cloudflare's Deployments view. Then revert or correct the relevant Git commit so the next automatic deployment matches the intended state.                                                                                                             |
+| Custom-domain cutover fails             | Detach the Worker custom domains or revert the route configuration and suspend further conflicting deployments. Restore the recorded builder A/AAAA/CNAME records and prior redirect/proxy settings in the active DNS zone, then verify HTTPS on the original site. Keep unrelated records intact. |
+| Nameserver or DNSSEC failure            | Resolve the zone or registrar error using the recorded configuration and Cloudflare's migration instructions. If restoring the previous nameservers is necessary, coordinate DNSSEC DS values and TTLs so they match the restored authoritative provider.                                          |
 
 A previous Worker version supports rollback for later site deployments. For the first migration, the existing website and saved DNS configuration provide the fallback. Record the previous working configuration, rollback instructions and owner access before touching DNS.
 
@@ -529,18 +530,18 @@ Initially, source-controlled gallery data and assets are sufficient for the size
 
 The estimate assumes that source artwork and font files are available, the layout is confirmed early, and there is no complex undocumented gallery interaction. Elapsed time can exceed hands-on development time due to design review and DNS propagation.
 
-| Phase | Estimate | Milestone |
-| --- | ---: | --- |
-| 1. Discovery and reference | 3–5 h | Content/visual reference and DNS inventory agreed |
-| 2. Astro environment | 1–2 h | Reproducible development and build workflow |
-| 3. Architecture and media | 4–8 h | Source images, animation encodes, data and components ready |
-| 4. Visual rebuild | 5–9 h | Both responsive pages approved |
-| 5. Static configuration | 2–3 h | Metadata, routes, 404, headers and Wrangler validated |
-| 6. GitHub and Cloudflare | 1–3 h | Automatic deployment and previews proven |
-| 7. Performance and acceptance | 3–6 h | Tested and approved production release |
-| 8. Domain cutover | 1–3 h hands-on | Production domain validated, allowing time for DNS/cache propagation |
-| 9. Handover | 1–2 h | README and release/rollback documentation complete |
-| **Total** | **21–41 h** | |
+| Phase                         |       Estimate | Milestone                                                            |
+| ----------------------------- | -------------: | -------------------------------------------------------------------- |
+| 1. Discovery and reference    |          3–5 h | Content/visual reference and DNS inventory agreed                    |
+| 2. Astro environment          |          1–2 h | Reproducible development and build workflow                          |
+| 3. Architecture and media     |          4–8 h | Source images, animation encodes, data and components ready          |
+| 4. Visual rebuild             |          5–9 h | Both responsive pages approved                                       |
+| 5. Static configuration       |          2–3 h | Metadata, routes, 404, headers and Wrangler validated                |
+| 6. GitHub and Cloudflare      |          1–3 h | Automatic deployment and previews proven                             |
+| 7. Performance and acceptance |          3–6 h | Tested and approved production release                               |
+| 8. Domain cutover             | 1–3 h hands-on | Production domain validated, allowing time for DNS/cache propagation |
+| 9. Handover                   |          1–2 h | README and release/rollback documentation complete                   |
+| **Total**                     |    **21–41 h** |                                                                      |
 
 Individual future project pages, the contact form and CMS are outside this migration estimate.
 
