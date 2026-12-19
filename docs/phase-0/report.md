@@ -135,6 +135,28 @@ Transcribed from the live page. Titles in the lists are italic on the site, show
 
 Readymag's stored page screenshots can serve as visual references: [home desktop](https://c-p.rmcdn.net/6a71c98c5166f10fab50bdae/6485832/Screenshot-0fd4e153-061c-4ba2-af99-bc6da78837c5_readyscr.jpg), [home phone](https://c-p.rmcdn.net/6a71c98c5166f10fab50bdae/6485832/Screenshot-5b4afcaf-52da-4d38-b01e-48ae886a566a.jpg), [About desktop](https://c-p.rmcdn.net/6a71c98c5166f10fab50bdae/6485832/Screenshot-426ca295-1c29-48ed-b9ea-eeb5af80f8f9_readyscr.jpg), [About tablet](https://c-p.rmcdn.net/6a71c98c5166f10fab50bdae/6485832/Screenshot-2382773f-770a-47da-8450-31db6819bddf.jpg), [About phone](https://c-p.rmcdn.net/6a71c98c5166f10fab50bdae/6485832/Screenshot-287b0e3a-0964-409d-8400-0674d4121e02.jpg). Download them before Readymag is cancelled.
 
+### Local reference captures (2026-12-19)
+
+Full-page captures of the live site, taken in the built-in browser and stitched from scrolled slices, are in `reference/`:
+
+| Page | 390px (phone) | 768px | 1280px | 1920px |
+|---|---|---|---|---|
+| Home | `home-390.jpg` | `home-768.jpg` | `home-1280.jpg` | `home-1920.jpg` |
+| About | `about-390.jpg` | `about-768.jpg` | `about-1280.jpg` | `about-1920.jpg` |
+
+- The 1920px captures are a 1920px-wide layout saved at 1512px wide, because the browser pane is narrower than 1920px. Everything else is saved at its CSS width.
+- GIF tiles appear on whichever frame was showing when the slice was taken.
+- **The phone About page (`about-390.jpg`) has older content than the desktop one.** The bio reads "His type-based practice… Combines intuition…", and the "Worked for" list leaves out Museu Picasso, Fundació Suñol and Centre d'Art La Panera and writes "Futbol" without the accent. The new site should use the desktop text in section 4.
+
+Recordings of the four animations that carry over are in `reference/animations/`: `live-liceu.mp4`, `live-picasso.mp4`, `live-teach.mp4`, `live-lavs.mp4`, and all four in a row in `live-all-animations.mp4`. Each clip is made from timed captures of the tile on the live site (about 3 frames a second for Liceu and Picasso, about 6 to 7 for Teach and Lavs), looped three times. They show the content and order of the frames. They are not frame-accurate, so for timing go by the archive GIFs:
+
+| Animation | Frames | Timing in the archive GIF |
+|---|---|---|
+| Liceu | 4 | 1 s each, 4 s loop |
+| Picasso Convida | 3 | 1 s each, 3 s loop |
+| Teach younger people | 4 | 0.1 s each, 0.4 s loop (too fast for the captures, which skip frames) |
+| Lavs Festival (GIF) | 4 | 1.3 s loop with frames of 0.1 s and 1 s |
+
 ## 6. Lighthouse baseline (Readymag)
 
 Measured with PageSpeed Insights (Lighthouse 13.8.0) on 2026-12-19 at about 13:50 CET. One run per page and device, not three: the PageSpeed API had no quota without a key, so these come from the web interface. Mobile is an emulated Moto G Power on slow 4G.
@@ -188,8 +210,8 @@ What this means for Phase 5:
 - [x] Tiles matched to the archive (all 44 kept tiles; 4 dropped)
 - [x] Lighthouse baseline (single run per page and device)
 - [x] DNS, registrar and DNSSEC inventory
-- [ ] Reference screenshots saved locally (use the Readymag screenshot links above, plus your own at 390, 768, 1280 and 1920px)
-- [ ] Screen recording of the animations
+- [x] Reference screenshots saved locally (`reference/`, 390, 768, 1280 and 1920px, 2026-12-19)
+- [x] Recordings of the animations (`reference/animations/`)
 - [x] Question 1 answered (missing files)
 - [x] Answers to the other questions in section 8 (2026-12-19)
 - [ ] Web-licensed font files (deferred: trial files for now)
