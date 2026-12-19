@@ -9,7 +9,7 @@
 
 miquelvila.cc moves from Readymag to a static Astro site, hosted on Cloudflare Workers with static assets. It deploys automatically on every push to `main` through Cloudflare Workers Builds, and every other branch gets a preview URL.
 
-The first release recreates today's home and About pages with a layout that works on phones and tablets (the current Readymag mobile layout is broken). Miquel approved retaining 43 of the 48 existing gallery items (39 still images and four animations), deferring five for now. Preserve the relative order of the retained tiles. Project pages, a contact form and design improvements come after launch.
+The first release recreates today's home and About pages with a layout that works on phones and tablets (the current Readymag mobile layout is broken). The approved launch gallery has 44 tiles (40 still images and four animations). Four original tiles are deferred, and the nine-panel Peace tile is replaced with the supplied four-panel artwork. Preserve the relative order of the selected tiles, show complete uncropped artwork and autoplay animations as they enter the viewport. The first release is English-only. Project pages, a contact form and design improvements come after launch.
 
 ### Stack
 
@@ -70,38 +70,38 @@ Miquel's assets are available at `/Users/albert/Webs/miquelvila/assets` (`../ass
 | `Tipografia/` | `for-sceneryunlicensedtrial-regular.otf` and `for-sceneryunlicensedtrial-italic.otf`. Both filenames identify trial fonts. A licensed webfont or an approved alternative is required before launch. |
 | `SVG/` | `Shuffle.ai` (Adobe Illustrator source). Inspect its purpose and obtain or export the corresponding SVG if that artwork is needed on the website. |
 
-Use `Images/` as the working source for all 43 gallery assets. The original 56 files had been verified as byte-identical in the former duplicate `MaterialAlta/` folder. Use the `source_folder` in the gallery inventory to select each file. Keep the existing source archive available for future changes. The implementation and Cloudflare builds must use the prepared artwork committed to the repository, without absolute paths, symlinks to `../assets` or access to the archive on either collaborator's computer. Commercial font files are supplied separately through the approved private build workflow described below.
+Use `Images/` as the working source for all 44 gallery assets. The original 56 files had been verified as byte-identical in the former duplicate `MaterialAlta/` folder. Use the `source_folder` in the gallery inventory to select each file. Keep the existing source archive available for future changes. The implementation and Cloudflare builds must use the prepared artwork committed to the repository, without absolute paths, symlinks to `../assets` or access to the archive on either collaborator's computer. Commercial font files are supplied separately through the approved private build workflow described below.
 
 ### Asset verification and remaining inputs
 
 - [x] Asset archive received, including still images, motion files, portrait and font sources.
-- [x] Match the original 48 live gallery tiles to the supplied media and agree the launch selection. Miquel supplied the Ver Aguas sources for original tiles 4 and 22 and asked to defer tiles 13, 24, 45, 46 and 47. The [updated inventory](docs/phase-0/GPT-gallery-inventory.csv) assigns 43 launch positions, preserves the original identifiers for comparison, and records the source folder. The source/framing candidates for Taller 57 (11) and Burriac (17) remain to be confirmed.
-- [ ] Check image dimensions, colour profile and quality for the selected files. Six still images have a long side below 1200 px. Use these at their native resolution initially, with Astro image candidate widths capped by their intrinsic dimensions. No larger exports are needed at this stage. Request a higher-resolution source only if a real high-density display test reveals insufficient quality.
-- [ ] Prepare large still images for Git with a maximum long side of approximately 2400 px and around 90% JPEG quality for suitable opaque artwork. Some originals reach 5574 × 7884 px. Retain lossless or alpha-capable formats where transparency, type or fine linework requires them. Use the smallest source that meets the agreed visual quality and avoid upscaling smaller images. Aim for roughly 30–40 MB of prepared, versioned media rather than copying the 155.7 MiB source archive; measure the actual result and adjust the target if the artwork requires higher fidelity.
-- [x] Resolve the two missing animation sources (tiles 24 and 46). Miquel requested their omission from the first release. Four of the six live GIFs match supplied files and will be included. The Lavs Festival GIF matches the published animation byte-for-byte, whereas its MP4 is a different version. Keep the existing GIF motion for the faithful recreation unless Miquel prefers the MP4. Neither Boboli source (`miquelvila-lettering-boboli1.mp4` or `miquelvila-lettering-boboli-squish+.mp4`) appears in the current gallery. They remain available for future projects or an explicitly approved redesign. See Phase 2 for cropping if they are selected later.
+- [x] Match the original 48 live gallery tiles to the approved launch selection. Miquel supplied the Ver Aguas sources for tiles 4 and 22, and Albert confirmed substituting the four-panel Peace artwork for the original nine-panel tile 13. Defer tiles 24, 45, 46 and 47. Use `miquelvila-lettering-poster-taller57-sentir.jpg` for tile 11, and retain the inventoried likely Burriac source (`miquelvila-lettering-burriac2.jpg`) for tile 17, subject to normal visual review. The [updated inventory](docs/phase-0/GPT-gallery-inventory.csv) assigns 44 contiguous launch positions, preserves the original identifiers for comparison, and records each source file. The other 14 archive media files remain outside this release.
+- [x] Inventory image dimensions and colour profiles for the selected files. Some still images in the archive have a long side below 1200 px. Use the selected smaller files at their native resolution initially, with Astro image candidate widths capped by their intrinsic dimensions. No larger exports are needed at this stage. Request a higher-resolution source only if a real high-density display test reveals insufficient quality.
+- [ ] During Phase 2, prepare large still images for Git with a maximum long side of approximately 2400 px and around 90% JPEG quality for suitable opaque artwork. Some originals reach 5574 × 7884 px. Retain lossless or alpha-capable formats where transparency, type or fine linework requires them. Use the smallest source that meets the agreed visual quality and avoid upscaling smaller images. Aim for roughly 30–40 MB of prepared, versioned media rather than copying the 155.7 MiB source archive; measure the actual result and adjust the target if the artwork requires higher fidelity.
+- [x] Resolve the animation selection. Miquel requested the omission of tiles 24 and 46, and autoplay of the four remaining animated tiles as they enter the viewport. Use the supplied Lavs Festival MP4 as the source for tile 21, following the performance-based choice. At an 800 px width, test encodes from the MP4 source yielded 89.7 KiB H.264 and 73.8 KiB VP9, compared with 121.1 KiB H.264 and 63.3 KiB VP9 from the GIF source. The MP4 source has the smaller combined output size and H.264 variant. Confirm visual quality and playback after final encoding. The two Boboli videos and other unused media remain in the archive for future consideration.
 - [x] About portrait file received.
-- [ ] Confirm the exact wording of the portrait credit and all collaboration or photography credits.
+- [x] Capture the current portrait, collaboration and photography credits. Preserve their original wording and review their placement during the visual review with Miquel.
 - [x] Inspect the live site's CSS, font requests and font metadata. Both published WOFFs identify themselves as Scenery Unlicensed Trial Regular and Italic, matching the family and styles supplied in the archive. Confirm with Miquel whether he holds a separate paid web license.
 - [x] **Development font decision.** Albert and Miquel will keep the GitHub repository public. Miquel intends to purchase the Scenery web license soon. In the meantime, install the supplied trial OTFs locally for design evaluation and use CSS `local()` references in Astro's development mode, with a system-font fallback. The trial binaries remain in `../assets/Tipografia/` and local font libraries. Cloudflare previews and all published builds use the fallback until authorized webfonts are available.
 - [ ] **Font licensing is a launch requirement.** Obtain the foundry-supplied licensed Scenery Regular and Italic WOFF2 or WOFF files. Confirm self-hosting and private CI asset delivery permissions with Formagari, whose [license terms](https://formagari.com/eula) restrict conversion and public storage of font files. Configure an approved authenticated private build asset delivery workflow that supplies these fonts to Cloudflare Builds without committing them to public Git history. If the license is delayed past launch, use an alternative with appropriate web usage rights and Miquel's approval.
-- [ ] Obtain or confirm the complete About page text and lists, including any supplementary text.
-- [ ] Prepare alt text for each selected tile, including the project name and a description where needed.
+- [x] Capture the complete current About page text and lists, including supplementary text. Preserve English copy and turn the displayed email address into a `mailto:` link.
+- [x] Draft descriptive alternative text for each selected tile in the gallery inventory. Miquel asked us to use these visual descriptions initially and will refine them later. Avoid inventing client names or project details.
 - [ ] Keep source/master files in the external archive and commit only web-ready image sources, encoded videos and posters needed for reproducible builds. Obtain the commercially licensed fonts separately through the approved private build workflow.
 
 ### Reference and baseline
 
 - [x] Capture visual references of both pages at 390, 768, 1280 and 1920px. Eight tall-viewport captures and four standard-height Lighthouse screenshots are saved in `../phase-0-reference-gpt/screenshots/`. The tall viewport is necessary because the original site uses an internal scroll container. Its limitations are documented in the Phase 0 report.
-- [ ] A short screen recording of the home page if needed to capture interactions. The six exact public GIFs are already preserved in `../phase-0-reference-gpt/motion-reference/` for the individual motion and loop reference.
+- [ ] A short screen recording of the home page for additional interaction reference is being prepared separately by Claude. The six exact public GIFs are already preserved in `../phase-0-reference-gpt/motion-reference/` for individual motion and loop reference.
 - [x] **Lighthouse baseline of the Readymag site:** home and About, mobile and desktop, three runs each completed. Medians and LCP observations are documented in the Phase 0 report. The 12 original reports are saved in `../phase-0-reference-gpt/lighthouse/`.
 
 ### Accounts and domain
 
-- [ ] A Cloudflare account on the Free plan, **preferably owned by Miquel**, with Albert added as a member.
-- [ ] GitHub access for both of you to the repository.
-- [ ] The registrar for miquelvila.cc, a login for it, and the current nameservers.
-- [ ] An export of every current DNS record (A, AAAA, CNAME, MX, TXT, CAA and any others).
+- [x] Cloudflare account ownership agreed. Miquel will own the Free plan account, with Albert granted collaborator access in Phase 4.
+- [x] GitHub repository access and `main` verified. Keep the repository public.
+- [x] Registrar and current nameservers verified. Miquel and Albert will coordinate the Namecheap nameserver change at the agreed cutover.
+- [ ] Before the DNS move, obtain the full Namecheap DNS record export and verify the imported records. Miquel confirmed he uses no `@miquelvila.cc` address, so the existing unused Namecheap email-forwarding MX and associated SPF records need not be carried over once this is reconfirmed at cutover.
 - [x] **DNSSEC status checked:** the domain is currently unsigned (no DS record returned). Recheck at cutover.
-- [ ] When the Readymag subscription renews. That sets the deadline for Phase 5.
+- [x] Readymag cancellation decision agreed. Its renewal date does not determine the migration schedule. Cancel only after the new site is live, stable and approved.
 
 **Exit criteria:** assets received or listed as outstanding, reference and baseline saved, DNS documented.
 
@@ -180,7 +180,7 @@ Use `Images/` as the working source for all 43 gallery assets. The original 56 f
 │   └── videos/                 encoded animations (.mp4, .webm)
 └── src/
     ├── assets/
-    │   ├── home/               39 still images and four video posters
+    │   ├── home/               40 still images and four video posters
     │   ├── about/portrait.jpg
     │   └── fonts/              ignored directory for licensed build-time .woff2 files
     ├── components/
@@ -205,27 +205,28 @@ Use `Images/` as the working source for all 43 gallery assets. The original 56 f
    - After acquiring the web license and private storage permission, arrange for the supplied licensed WOFF2 files to be available in the ignored `src/assets/fonts/` directory at build time. Register them using Astro's Fonts API (local provider) and the existing CSS variable, with the `Font` component in `Base.astro`. Use the original licensed web files and supported font settings. A plain `@font-face` with `font-display: swap` and a measured preload is an alternative implementation.
    - Keep fallback-only previews available during the licensing wait. After switching to licensed Scenery, repeat the typography, responsive layout and Lighthouse checks with the final licensed files. Verify that only authorized webfont files enter the build output.
 3. **Base layout.** `Base.astro` takes `title` and `description` props. It renders `<html lang="en">`, the meta tags, canonical URL, Open Graph tags, the font, `Header.astro` inside `<header><nav>`, and `<main>`.
-4. **Prepare the gallery assets and home grid data.** Use the Phase 0 inventory and its `release_position` and `source_folder` fields to select the 43 launch items from `../assets/Images/`, including the two new Ver Aguas files. Copy or export web-ready stills into `src/assets/home/` and prepare the portrait from `../assets/Portrait/` in `src/assets/about/`. Follow the 2400 px long-side and JPEG quality guidelines above, and let Astro generate the final responsive variants at build time. Normalize the prepared asset names to lowercase, hyphen-separated, URL-safe descriptive file names. Remove the `+` from `miquelvila-lettering-boboli-squish+.mp4`, for example `miquelvila-lettering-boboli-squish.mp4`, and correct `reivsta` to `revista` in the editorial file name. Check for collisions and preserve a source-to-output mapping for future updates. Apply the same naming convention to videos and posters, while keeping the archive filenames intact. `src/data/home-grid.ts` exports a typed, ordered array. Each entry has `kind: "image" | "video"`, the imported image (or poster), the video file names, `alt` and an optional `credit`. Reordering the grid means editing only this file.
+4. **Prepare the gallery assets and home grid data.** Use the Phase 0 inventory and its `release_position` and `source_folder` fields to select the 44 launch items from `../assets/Images/`, including the two new Ver Aguas files. Copy or export web-ready stills into `src/assets/home/` and prepare the portrait from `../assets/Portrait/` in `src/assets/about/`. Follow the 2400 px long-side and JPEG quality guidelines above, and let Astro generate the final responsive variants at build time. Normalize the prepared asset names to lowercase, hyphen-separated, URL-safe descriptive file names. Remove the `+` from `miquelvila-lettering-boboli-squish+.mp4`, for example `miquelvila-lettering-boboli-squish.mp4`, and correct `reivsta` to `revista` in the editorial file name. Check for collisions and preserve a source-to-output mapping for future updates. Apply the same naming convention to videos and posters, while keeping the archive filenames intact. `src/data/home-grid.ts` exports a typed, ordered array. Each entry has `kind: "image" | "video"`, the imported image (or poster), the video file names, `alt` and an optional `credit`. Reordering the grid means editing only this file.
 5. **Grid layout.** `Grid.astro` uses CSS Grid:
    - `grid-template-columns: repeat(var(--cols), 1fr)`, `align-items: start`, `gap: var(--gap)`
    - `--cols: 2` by default, `3` from about 640px, `4` from about 1024px
    - an optional max width (about 1160px) to match the current desktop proportions
+   - 44 tiles form 11 complete rows of four on desktop. Display each complete source image or video in its native aspect ratio, with no inherited Readymag crops. Rows remain top-aligned and can differ in height.
 6. **Still tiles.** `ImageTile.astro` renders Astro's `Picture`:
    - `formats={["avif", "webp"]}` as the default. Before fixing quality settings, compare AVIF and WebP visually on 4 or 5 representative works with fine type, thin lines, flat colour and gradients. Raise the quality, or drop AVIF for specific pieces, if you see banding or soft edges. Miquel should sign off on these.
    - `layout="constrained"`, `widths` around `[320, 480, 640, 960, 1280]` (capped by each source's size)
    - `sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"` (adjust if a max width is set)
    - **Loading strategy:** `priority` (which sets `fetchpriority="high"`) on one or two likely LCP tiles only, normally the first or second tile. The other tiles in the first visible row get `loading="eager"` at normal priority. Everything below lazy-loads. Confirm the LCP element in Lighthouse and move `priority` to it if needed.
-   - rounded corners in CSS
+   - use natural aspect ratios (`width: 100%; height: auto`) and rounded corners in CSS. Do not copy the recorded Readymag crop coordinates into the launch layout.
 7. **Animated tiles.**
-   - **Art direction before encoding.** Match the four retained animations to their intended tile framing and confirm any needed crop and focal point with Miquel. Generate posters from the same framing as the final video. If Miquel later chooses to add either landscape Boboli video to a portrait tile, confirm the intended crop and preferably encode to the selected aspect ratio. For the Lavs Festival tile, encode the existing GIF (or the different MP4 version if Miquel selects it), preserving the chosen duration and loop.
+   - **Art direction before encoding.** Keep the four retained animations uncropped, respecting their source aspect ratios. Generate posters from the same full framing as the final video. Use `miquelvila-catalina-lavs-festival.mp4` as the approved performance-based source for the Lavs Festival tile; preserve its 0.6-second motion and loop. Other archive videos, including Boboli, are outside this release.
    - **Encode** the four retained animations with ffmpeg, using the supplied MP4 source where appropriate and the GIF sources for the other animations. If a supplied MP4 already meets the approved web delivery requirements and framing, it can be reused after verification. The commands below illustrate the GIF workflow and can use MP4 input as well, with an appropriate crop filter before scaling when needed. Keep the sources in `../assets/Images/` and commit the optimized outputs under `public/videos/` and posters under `src/assets/home/`:
 
      ```sh
      # MP4 (H.264), ~800px wide, even dimensions, fast start, no audio
      ffmpeg -i in.gif -vf "scale=800:-2:flags=lanczos" -c:v libx264 -pix_fmt yuv420p \
        -crf 23 -preset slow -movflags +faststart -an out.mp4
-     # WebM (VP9)
-     ffmpeg -i in.gif -vf "scale=800:-2:flags=lanczos" -c:v libvpx-vp9 -crf 38 -b:v 0 -an out.webm
+     # WebM (VP9, opaque video)
+     ffmpeg -i in.gif -vf "scale=800:-2:flags=lanczos" -c:v libvpx-vp9 -pix_fmt yuv420p -crf 38 -b:v 0 -an out.webm
      # Poster frame
      ffmpeg -i in.gif -vframes 1 poster.png
      ```
@@ -233,7 +234,7 @@ Use `Images/` as the working source for all 43 gallery assets. The original 56 f
      If an animation needs transparency, H.264 can't carry it: use animated WebP (or VP9 with alpha) for that piece instead. Compare each result with the original GIF for speed, colour, legibility and loop point, and have Miquel approve a few on a phone and on desktop.
    - **Markup.** `VideoTile.astro` renders `<video muted loop playsinline preload="none" loading="lazy">` with WebM and MP4 sources, explicit `width` and `height`, and a poster generated with `getImage()` (WebP). `preload="metadata"` with `autoplay` does not stop off-screen videos from downloading, so off-screen videos must not autoplay from the start.
    - **Playback script** (`motion.ts`, a few dozen lines, loaded as a module):
-     - An `IntersectionObserver` starts each video when it scrolls into view and pauses it when it leaves. This also limits how many videos decode at once.
+     - An `IntersectionObserver` autoplays each video when it enters the viewport and pauses it when it leaves, without requiring hover or tap. This also limits how many videos decode at once.
      - With `prefers-reduced-motion: reduce`, videos stay on their poster frame.
      - A small, keyboard-accessible pause/play control on each animated tile (or one global control). Looping motion longer than 5 seconds needs one for accessibility (WCAG 2.2.2).
    - **First-row animation.** The Liceu tile is above the fold. Its poster must appear immediately, but its video download must not compete with the first-row images. Start with `preload="none"` and no `loading="lazy"`, show the poster at once, and have the script start the video after the page's `load` event. If the poster turns out to be the LCP element, preload it in `<head>` with `<link rel="preload" as="image" fetchpriority="high">` (using the same URL Astro generates for the `poster` attribute). Then measure on a throttled mobile profile: if starting the video earlier (for example with `preload="auto"`) doesn't move LCP or the first-row image timings, it's fine to start it sooner.
@@ -249,7 +250,7 @@ Use `Images/` as the working source for all 43 gallery assets. The original 56 f
     /p31102495/  /about/  301
     ```
 
-11. **SEO files.** Favicon, an Open Graph image (1200×630, made from a few tiles), meta descriptions from the current site, and `public/robots.txt` pointing to `sitemap-index.xml`. Preserve the existing public sitemap address with a `/sitemap.xml /sitemap-index.xml 301` rule in `_redirects`.
+11. **SEO files.** Preserve the current favicon initially, an Open Graph image (1200×630, made from a few tiles), meta descriptions from the current site, and `public/robots.txt` pointing to `sitemap-index.xml`. Preserve the existing public sitemap address with a `/sitemap.xml /sitemap-index.xml 301` rule in `_redirects`.
 12. **Visual review.** Compare both pages with the reference screenshots at each width, then review the preview with Miquel on his own phone and desktop.
 
 **Exit criteria:** Miquel has approved both pages on desktop and mobile, including the final typeface, framing of the existing artwork and choice of Lavs Festival animation. The intended font's web usage rights (or an approved alternative) must be confirmed before production cutover.
@@ -353,11 +354,11 @@ Before switching the live domain, confirm that Miquel has approved the productio
 
 ### Step A: Move DNS to Cloudflare (site still on Readymag)
 
-Discovery verified Namecheap BasicDNS and MX/SPF records pointing to Namecheap email forwarding. Before changing nameservers, confirm whether Miquel uses any domain aliases or catch-all forwarders. If used, arrange and verify equivalent mail routing with Cloudflare Email Routing or another agreed provider as part of the DNS transition. Namecheap's free forwarding is provided on its own DNS systems and cannot be assumed to survive the switch. Also review CAA records for the new TLS certificate. The public record snapshot is in the Phase 0 report.
+Discovery verified Namecheap BasicDNS and MX/SPF records pointing to Namecheap email forwarding. Miquel confirmed he uses no `@miquelvila.cc` addresses. Preserve the old zone export for rollback and omit the unused forwarding MX and associated SPF records from the new zone after verifying that no other mail services depend on them. Review CAA records for the new TLS certificate. The public record snapshot is in the Phase 0 report.
 
 1. **Add miquelvila.cc to Cloudflare** (Free plan, Miquel's account). Compare the imported records with the export from Phase 0, including MX, TXT (SPF, DKIM, DMARC, verification) and CAA. Mail-related records must be "DNS only", not proxied.
 2. **DNSSEC, before the move.** If the domain has a DS record at the registrar, **remove it first**, wait for its TTL to expire (often 24 to 48 hours), and confirm with `dig DS miquelvila.cc` that it's gone. Changing nameservers while an old DS record is published can make validating resolvers return SERVFAIL, so the domain looks offline.
-3. **Change the nameservers** at the registrar to Cloudflare's two. Wait until Cloudflare marks the zone active and the old NS TTL has passed. Check that the Readymag site and any email still work.
+3. **Change the nameservers** at the registrar to Cloudflare's two, with Miquel acting as domain owner and Albert assisting. Wait until Cloudflare marks the zone active and the old NS TTL has passed. Check that the Readymag site and any email still work.
 4. **DNSSEC, after the move.** In Cloudflare, under DNS, then Settings, enable DNSSEC. Copy the DS record it shows to the registrar (algorithm 13, ECDSA P-256 with SHA-256, if the registrar asks). Wait until Cloudflare reports DNSSEC as active, then verify validation: `dig +dnssec www.miquelvila.cc` should return RRSIG records, and [DNSViz](https://dnsviz.net/) should show a valid chain. Skip this step if DNSSEC was never on and you don't want it, though it's recommended.
 
 Read-only checks:
@@ -424,11 +425,9 @@ Update `README.md` so either of you can work on the site without this plan:
 ## 11. Open questions
 
 - Keep `www.miquelvila.cc` as the main address? This plan assumes yes.
-- English only, or Catalan or Spanish versions later? Planning for i18n now is cheaper than adding it later.
-- Miquel intends to purchase the Scenery web license. Confirm the licensed WOFF2 delivery and permitted private build-time storage workflow, or his approved alternative if the license is delayed past launch.
-- Which Lavs Festival animation should be published? Are the two extra Boboli videos intended for future project pages or approved additions to the first gallery release?
-- Should tiles link anywhere before project pages exist? Today they don't.
-- Should animations autoplay as they do today, or start only on hover or tap?
+- Before launch, Miquel intends to purchase the Scenery web license. Confirm the licensed WOFF2 delivery and permitted private build-time storage workflow, or his approved alternative if the license is delayed past launch.
+- Before Phase 4, create the Cloudflare account in Miquel's name and grant Albert collaborator access. Before Phase 5, export the complete Namecheap DNS zone and coordinate the cutover.
+- Keep the existing www canonical hostname, favicon, static gallery items and English content as defaults, unless Miquel requests a change during the visual review. All unused archive media are reserved for later work.
 
 ## 12. Sources
 

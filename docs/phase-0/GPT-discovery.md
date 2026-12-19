@@ -6,11 +6,11 @@
 ## Findings and status
 
 - 48 live gallery tiles, 42 still images and six animated GIFs. The desktop gallery has 12 rows and four columns.
-- Initial discovery identified 41 matching or probable sources. Miquel subsequently supplied both Ver Aguas artworks and chose to omit the other five missing or different tiles for now. The approved first release therefore contains **43 gallery tiles (39 still images and four animations)**, preserving the relative order of the retained tiles. See [the updated inventory](GPT-gallery-inventory.csv).
-- Four of the six live animations have supplied GIF sources and are retained. The other two are deferred at Miquel’s request. The additional Boboli videos are absent from the live home gallery and outside the first-release scope.
+- Initial discovery identified 41 matching or probable sources. Miquel supplied both Ver Aguas artworks, and Albert confirmed substituting the supplied four-panel Peace artwork for the missing nine-panel version. The approved first release contains **44 gallery tiles (40 still images and four animations)**, with four original tiles omitted. Retain the relative order and display uncropped sources. See [the updated inventory](GPT-gallery-inventory.csv).
+- Four of the six live animations are retained. They autoplay when visible. The Lavs Festival tile will use its alternative MP4 source, selected on performance grounds. The other two original animations are deferred and the additional Boboli videos remain outside this release.
 - The current website actually serves Scenery Unlicensed Trial Regular and Italic, as confirmed by the embedded font metadata. Production font licensing and repository distribution permissions remain unresolved.
-- The GitHub repository is public, defaults to `main`, and the account authenticated with GitHub CLI has `WRITE` permission. The exact Cloudflare account ownership and member access are still to be confirmed.
-- Namecheap is the domain registrar and DNS provider. The domain is unsigned (no DNSSEC DS record at present). Its MX records point to Namecheap email forwarding, which may need to be migrated separately when Cloudflare becomes authoritative.
+- The GitHub repository is public, defaults to `main`, and the account authenticated with GitHub CLI has `WRITE` permission. Miquel will own the Cloudflare account and Albert will assist with the Namecheap nameserver change. Cloudflare collaborator access is a Phase 4 task.
+- Namecheap is the domain registrar and DNS provider. The domain is unsigned (no DNSSEC DS record at present). Its MX records point to Namecheap email forwarding, but Miquel confirmed he uses no `@miquelvila.cc` addresses. No forwarding migration is needed provided this remains true at cutover.
 - Twelve Lighthouse runs completed successfully (three each for home and About, mobile and desktop). The results and all reference artifacts are documented below.
 
 ## 1. Gallery and source assets
@@ -19,12 +19,12 @@ The inventory records left-to-right, top-to-bottom order, source names and dimen
 
 ### Miquel's decision on Question 1 (19 December 2026)
 
-Both newly supplied files match the corresponding live gallery tiles visually. They are in `../assets/Images/`. The 56 earlier media files in `Images/` and `MaterialAlta/` had been verified byte-identical. The duplicate `MaterialAlta/` folder was removed from the workspace during this update, so `Images/` is now the sole source folder, containing all 58 distinct media files. All 43 launch source paths have been verified there.
+Both newly supplied files match the corresponding live gallery tiles visually. They are in `../assets/Images/`. The 56 earlier media files in `Images/` and `MaterialAlta/` had been verified byte-identical. The duplicate `MaterialAlta/` folder was removed from the workspace during this update, so `Images/` is now the sole source folder, containing all 58 distinct media files. All 44 launch source paths have been verified there.
 
 | Original tile | Artwork | First-release decision |
 | ---: | --- | --- |
 | 4 | Ver Aguas green line drawing | Include `Images/miquelvila-packaging-veraguas.png` (1410 × 1896 px; no embedded colour profile). |
-| 13 | Nine-panel Peace lettering collage | Defer. The archive's related four-panel composition is not a substitute. |
+| 13 | Nine-panel Peace lettering collage | Include `Images/miquelvila-lettering-poster-peace.jpg`, the four-panel composition explicitly approved by Albert. |
 | 22 | Ver Aguas bottle photograph | Include `Images/miquelvila-packaging-veraguas2.jpg` (3024 × 4032 px; Display P3 profile). |
 | 24 | Honeymoon Updates / Moments of love | Defer. |
 | 45 | Red room with pendant lamps and a table | Defer. |
@@ -33,17 +33,17 @@ Both newly supplied files match the corresponding live gallery tiles visually. T
 
 [Initial seven-artwork reference sheet](GPT-missing-or-different-assets.jpg) (historical snapshot before Miquel's decision).
 
-The inventory retains original tile, row and column values as a reference and provides the new contiguous `release_position` for the 43 included items. Use `source_folder` to locate the source file. The five deferred items have no release position. The new gallery should close the gaps and preserve the relative order of the 43 remaining items. At four columns this makes 10 complete rows and a last row of three. Archived artwork and existing GIF reference captures remain available in case Miquel wants to revisit these projects later.
+The inventory retains original tile, row and column values as a reference and provides the new contiguous `release_position` for the 44 included items. Use `source_folder` to locate the source file. The four deferred items have no release position. The new gallery closes the gaps and preserves the relative order of the 44 selected items. At four columns this makes 11 complete rows. All launch media use uncropped source framing, as requested by Miquel. Existing GIF reference captures and unused archive files remain available for later work.
 
 ### Clarifications to the earlier asset assumptions
 
-- Tile 11 (Taller 57) is probably `Taller57_Sentir1.jpg`, a cropped landscape source. The alternate `miquelvila-lettering-poster-taller57-sentir.jpg` has different framing. A comparison of crop variants favored the landscape file; verify Miquel's intended crop.
-- Tile 17 (Castell de Burriac shirt) is probably `miquelvila-lettering-burriac2.jpg`. Its aspect ratio matches the live source more closely, and the thumbnail crop comparison favored it over `miquelvila-lettering-burriac.jpg`.
+- Tile 11 (Taller 57) uses `miquelvila-lettering-poster-taller57-sentir.jpg`, selected by Miquel. Use the complete portrait composition. The other Taller 57 file stays in the archive.
+- Tile 17 (Castell de Burriac shirt) uses `miquelvila-lettering-burriac2.jpg` as the best visual match. Display it uncropped and verify the selection during normal visual review.
 - Tile 34 (black line drawing of tree and stone) matches `miquelvila-poster-tienda-campana.png`. The transparent black drawing is visible against white. Tile 44 (`miquelvila-lettering-irati.png`) likewise needs a suitable background.
-- Tile 13 is a related but different version of the Peace composition. Avoid marking it as an exact source match.
+- Tile 13 is the approved four-panel Peace replacement; the live composition had nine panels.
 - The available Museo Picasso, Teach younger people and Lavs GIFs are byte-identical to the live GIFs. The Liceu GIF matches visually and in file size, but its SHA-256 differs; preserve the intended animation and compare during encoding.
-- The supplied Lavs GIF is the exact animation used on the live site. The alternative MP4 differs in composition/timing (1.3-second GIF vs. 0.6-second MP4), so use the current GIF for a faithful clone unless Miquel prefers the MP4.
-- Fifteen files in the archive have no exact assignment to the current gallery. Retain them in the source archive for potential future work; the CSV assigns only current tiles. Confirm whether the Boboli videos belong to future projects or a planned design change.
+- The supplied Lavs GIF matches the current live source, but Miquel requested the more performant version. Encode the alternate 0.6-second MP4 as the launch source. A temporary uncropped 800 px-wide trial (H.264 CRF 23, VP9 CRF 38, muted) produced 89.7 KiB and 73.8 KiB from the MP4 source, versus 121.1 KiB and 63.3 KiB from the GIF source. The MP4 source reduces the combined size from 184.4 KiB to 163.5 KiB and produces the smaller H.264 fallback. WebM alone was smaller for the GIF source. Confirm playback and visual fidelity with final encodes. No derivative has been committed.
+- Fourteen archive media files remain unassigned to the approved launch gallery. Miquel confirmed that unused files should stay out of the first release, including both Boboli videos.
 
 ### Colour and image sizes
 
@@ -174,38 +174,38 @@ The registry WHOIS identifies **Namecheap, Inc.** as registrar (IANA ID 1068), w
 
 No apex AAAA, apex CNAME, or `_dmarc` TXT records were returned in the public queries. The observed original apex A, TXT and MX TTLs were approximately 1800 seconds, accounting for cached responses. This is a selective public snapshot, not an authoritative zone export; it cannot enumerate all hostnames, selectors or hidden forwarding configuration. Request the complete Namecheap Advanced DNS records and snapshot the email forwarding rules before changing DNS.
 
-**Email forwarding needs specific attention.** Namecheap documents its free forwarding as tied to its BasicDNS, PremiumDNS or FreeDNS systems. Since Cloudflare will become authoritative, establish if Miquel uses any addresses or aliases at `@miquelvila.cc`, then plan equivalent forwarding or a mail provider before moving the nameservers. Retain all other service records and check certificate authority restrictions for Cloudflare's certificate issuance. See [Namecheap forwarding documentation](https://www.namecheap.com/support/knowledgebase/article.aspx/308/2214/how-to-set-up-free-email-forwarding/) and [Cloudflare CAA records](https://developers.cloudflare.com/ssl/edge-certificates/caa-records/).
+**Email forwarding needs specific attention.** Namecheap documents its free forwarding as tied to its BasicDNS, PremiumDNS or FreeDNS systems. Miquel has confirmed he uses no addresses at `@miquelvila.cc`. Verify this against the complete registrar configuration at cutover, preserve the old records for rollback and omit unused forwarding-specific MX and SPF records in the new zone. Retain all other service records and check certificate authority restrictions for Cloudflare's certificate issuance. See [Namecheap forwarding documentation](https://www.namecheap.com/support/knowledgebase/article.aspx/308/2214/how-to-set-up-free-email-forwarding/) and [Cloudflare CAA records](https://developers.cloudflare.com/ssl/edge-certificates/caa-records/).
 
 ## 8. Information and decisions from Miquel
 
 ### Needed to faithfully recreate the current website
 
-1. **Answered for missing artwork.** Miquel supplied both Ver Aguas sources (tiles 4 and 22) and deferred tiles 13, 24, 45, 46 and 47. No further missing files are needed for the approved gallery. Confirm only the Taller 57 and Burriac source/framing candidates for tiles 11 and 17.
+1. **Artwork selection answered.** Both Ver Aguas sources are supplied, four-panel Peace artwork is approved, and tiles 24, 45, 46 and 47 are deferred. The gallery has 44 verified source files. Unused archive media will remain out of the initial release.
 2. **Development decision answered.** Keep GitHub public and use locally installed Scenery trial fonts for local evaluation. Miquel intends to purchase a web license soon. The licensed Scenery Regular and Italic WOFF2 files and permitted private build-delivery workflow are still needed before the production font is enabled. Until resolved, Cloudflare previews and built pages use the system fallback.
-3. Retain the approved 43 existing items for the first release. Unused media, including both Boboli videos, remain in the archive for later consideration. Confirm the Lavs GIF versus MP4 preference, autoplay vs. hover/tap behavior and whether the existing artwork crops are intentional.
-4. Confirm the About copy and lists already captured, the displayed contact information, photography and project credits, and review the draft alt text in the gallery inventory. Provide corrected project/client names and captions where relevant. Identify which artwork the Soon In Tokyo and Maria Rodenas credit belongs to.
-5. Keep the existing red/yellow favicon or use a new one? Confirm the intended use of `Shuffle.ai` and provide an SVG export if needed.
+3. **Artwork framing and motion answered.** Use Taller 57 `lettering-poster-taller57-sentir.jpg`, display all images uncropped, use the performance-selected Lavs Festival MP4, and autoplay animations while visible (respect reduced-motion and pause controls).
+4. **Text approach answered.** Use the draft descriptive alt text in the inventory now, without inventing client names. Miquel will refine it later. Retain the captured English About copy and credits, and make the displayed email a `mailto:` link. Confirm visual credit placement during the design review.
+5. Default to the existing red/yellow favicon for the faithful recreation. The supplied `Shuffle.ai` artwork remains outside the initial release unless Miquel requests a change.
 
 ### Needed before account setup and domain cutover
 
-6. Will Miquel create or provide access to his Cloudflare account and add Albert as a collaborator? Confirm collaborator access to the existing GitHub repo. The authenticated GitHub CLI account already has write access.
-7. Can Miquel provide the full Namecheap Advanced DNS record inventory and perform or authorize the nameserver change at the agreed cutover? Confirm any `@miquelvila.cc` email forwarding aliases, recipients, catch-all configuration and whether they are in use. These settings are administrative and cannot be established from the public DNS snapshot alone. If used, preserve mail delivery through the DNS migration.
-8. Confirm the Readymag subscription's renewal date and deadline for migration. Keep the current site present for rollback until the new site is stable. Confirm `www` remains canonical and whether the site is English-only for the initial release.
+6. **Ownership answered.** Miquel will own the Cloudflare account and Albert will assist. Create the account and establish collaborator access in Phase 4. The authenticated GitHub CLI account already has write access.
+7. **Email and cutover responsibilities answered.** Miquel uses no `@miquelvila.cc` address. Albert will help him change the nameservers at Namecheap. Collect the complete administrative DNS zone export and reconfirm service records at the start of Phase 5.
+8. **Timing and language answered.** Readymag renewal is not a deadline. Cancel the subscription after the successful migration and observation period. The first release is English-only. Preserve the existing `www` canonical hostname by default.
 
 ## 9. Phase 0 exit criteria
 
 - [x] Asset archive inventoried and existing gallery order captured, with draft alt text and source crop information.
-- [x] Forty-one initial source candidates identified and screened for dimensions/colour profile. Both newly supplied Ver Aguas files matched, and Miquel deferred the other five tiles. All 43 retained items have an assigned source.
+- [x] Forty-one initial source candidates identified. Both Ver Aguas files matched, and the four-panel Peace substitution was approved. All 44 retained items have an assigned, verified source path.
 - [x] Current font family and both trial webfont variants confirmed.
 - [x] About content, public URLs, redirects and metadata recorded.
 - [x] Eight tall visual reference captures, four normal viewport baseline screenshots and six individual animation references preserved.
 - [x] Three-run Lighthouse baseline for each page and device saved.
 - [x] Registrar, public nameservers, DNSSEC status, common DNS records and GitHub repository permission checked.
-- [x] Obtain or resolve the seven initially missing/different gallery assets. Two were supplied and five were deferred by Miquel.
-- [ ] Confirm the two probable source variants and final motion/design choices.
-- [ ] Resolve font licensing and appropriate repository/deployment access to the licensed files.
-- [ ] Miquel to review text, alt descriptions and credits, and confirm the favicon and layout intent.
+- [x] Resolve the seven initially missing/different gallery assets. Two were supplied, one approved as a four-panel replacement and four deferred.
+- [x] Select the Taller 57 variant, retain the likely Burriac source, use uncropped artwork, and autoplay the four animations with reduced-motion and pause behavior. Lavs MP4 source chosen following trial encoding.
+- [x] Local font, public GitHub and fallback preview strategy agreed. Obtain licensed webfont files and establish private build-time delivery before enabling production Scenery.
+- [x] Use draft alt descriptions, existing English copy, visible credits and mailto link. Refine during subsequent visual review. Retain the current favicon unless Miquel requests a change.
 - [ ] Record short live-screen motion interaction reference if needed beyond the six exact GIF copies.
-- [ ] Confirm full DNS records, email forwarding, account ownership/access and the Readymag renewal timetable.
+- [x] Confirm account ownership, Namecheap cutover roles, absence of domain email addresses and no renewal deadline. Full DNS zone export and Cloudflare collaborator setup are later execution prerequisites.
 
-The source matching and subsequent artwork decision are recorded in the updated inventory. The approved first-release gallery has a source for every tile. The remaining font rights and final content/design approvals are required before launch, and account/forwarding settings before DNS changes.
+All 11 discovery questions are answered and the first-release gallery has a verified file assigned to every one of its 44 items. Claude is preparing additional local screenshot and screen recording references. The existing captures, direct motion references and performance baseline are sufficient to start Phase 1. Font licensing, visual approval, Cloudflare account setup and full DNS export are later phase tasks.
