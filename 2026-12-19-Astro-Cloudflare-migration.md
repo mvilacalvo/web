@@ -15,7 +15,7 @@ The first release recreates today's home and About pages with a layout that work
 
 | Layer | Choice | Why |
 | --- | --- | --- |
-| Framework | Astro 7 (latest 7.5.x), static output | Shared layouts, responsive images, Fonts API, content collections for future projects |
+| Framework | Astro 7.5.2 (`^7.5.2`, as in the `npm create astro` starters), static output | Shared layouts, responsive images, Fonts API, content collections for future projects |
 | Client JavaScript | None, except one small script for animation playback (lazy start, reduced motion, pause) | Near-zero Total Blocking Time |
 | Styling | Plain CSS with custom properties, scoped in `.astro` components | Bespoke design, little CSS, no extra dependency |
 | Images | Astro `Picture` with AVIF and WebP, formats confirmed by visual comparison | Automatic `srcset`, sizes, width and height |
@@ -110,25 +110,44 @@ Use `Images/` as the working source for all 44 gallery assets. The original 56 f
 **Result:** an Astro project on a branch that builds, is formatted and type-checks.
 
 1. **Branch.** `git switch -c astro-migration`. Keep `main` deployable; merge when the scaffold works.
-2. **Node and npm, pinned.** Install Node 24 LTS (for example `nvm install 24`). Put the **exact** version in `.nvmrc` (for example `24.x.y`, not just `24`), and set `"packageManager": "npm@<exact version>"` and `"engines"` in `package.json`. Commit `package-lock.json`. Cloudflare's build image reads `.nvmrc`, so local and CI builds match.
-3. **Install Astro manually** in the existing folder. This keeps the README and Git history and avoids the CLI's non-empty-folder check:
+2. **Node and npm, pinned.** Install Node 24 LTS (for example `nvm install 24`). Put the **exact** version in `.nvmrc` (for example `24.x.y`, not just `24`), and set `"packageManager": "npm@<exact version>"` in `package.json`. Keep the starters' `"engines": { "node": ">=22.23.4" }`, which is Astro 7's minimum. Commit `package-lock.json`. Cloudflare's build image reads `.nvmrc`, so local and CI builds match.
+3. **Install Astro manually** in the existing folder, mirroring the two `npm create astro@latest` starters Albert generated on 2026-12-19 (`~/Desktop/astro-basic`, the minimal template, and `~/Desktop/astro-blog`, the blog template, both on Astro 7.5.2). Installing by hand keeps the README and Git history and avoids the CLI's non-empty-folder check. Use the starters' versions:
 
    ```sh
    cd ~/Webs/miquelvila/miquelvila
    npm init -y
-   npm install astro @astrojs/sitemap
-   npm install --save-dev @astrojs/check typescript prettier prettier-plugin-astro cf
+   npm pkg set type=module
+   npm install astro@7.5.2 @astrojs/sitemap@3.7.8 sharp@0.35.6
+   npm install --save-dev @astrojs/check@0.9.12 typescript@6.0.3 prettier@3.10.3 prettier-plugin-astro@1.1.2 cf@1.2.0
    ```
+
+   Use the starters' actually installed versions and verify the resulting top-level dependency versions in the portfolio's own `package-lock.json`.
+
+   | Package | Starter declaration | Initial resolved version | Why |
+   | --- | --- | --- | --- |
+   | `astro` | `^7.5.2` in both starters | `7.5.2` | Core framework. |
+   | `@astrojs/sitemap` | `^3.7.8` in `astro-blog` | `3.7.8` | Sitemap generation. |
+   | `sharp` | `^0.35.0` in `astro-blog` | `0.35.6` | Both starters resolve this version. Declare it explicitly as the blog starter does for reliable build-time image optimization. |
+   | `@astrojs/check` | Absent | `0.9.12` | Static checking. |
+   | `typescript` | Absent | `6.0.3` | `@astrojs/check@0.9.12` supports TypeScript 5 and 6. The current TypeScript 7.1.2 is outside its peer dependency range. |
+   | `prettier` | Absent | `3.10.3` | Formatting. |
+   | `prettier-plugin-astro` | Absent | `1.1.2` | Astro component formatting. |
+   | `cf` | Absent | `1.2.0` | Cloudflare build/preview/deploy tooling. |
+
+   Omit the blog's `@astrojs/mdx` (8.2.0 installed) and `@astrojs/rss` (4.0.20 installed). The initial portfolio needs neither. Plain Markdown is sufficient for the later project pages, with MDX available if needed. The installed reference versions were checked against both starters' lockfiles, and registry metadata for the additional tools was verified on 2026-12-19. Use npm's ordinary caret ranges in `package.json` and commit the exact portfolio-specific lockfile. Change reference versions only if there is a concrete compatibility, security or relevant functionality reason. Recreate only the relevant starter files in the existing repository. Its Git history, README and migration documents are retained. The starters remain read-only references, and the portfolio and CI builds must be independently reproducible from the committed source and authorized build-time assets.
 
 4. **Scripts** in `package.json`:
 
    ```json
    {
      "private": true,
+     "type": "module",
+     "engines": { "node": ">=22.23.4" },
      "scripts": {
        "dev": "astro dev",
        "build": "astro build",
        "preview": "astro preview",
+       "astro": "astro",
        "check": "astro check",
        "format": "prettier --write .",
        "format:check": "prettier --check ."
@@ -136,13 +155,16 @@ Use `Images/` as the working source for all 44 gallery assets. The original 56 f
    }
    ```
 
+   The first four scripts are the starters' own; `check`, `format` and `format:check` are added.
+
 5. **Config files:**
-   - `tsconfig.json` extending `astro/tsconfigs/strict`
+   - `tsconfig.json` copied from the starters: `{ "extends": "astro/tsconfigs/strict", "include": [".astro/types.d.ts", "**/*"], "exclude": ["dist"] }`
    - `.prettierrc` with `{ "plugins": ["prettier-plugin-astro"] }`, and a `.prettierignore` for `dist/`, media and the plan documents
-   - `.gitignore` with `node_modules/`, `dist/`, `.astro/`, `.cloudflare/` (where `cf` writes build output and local state), `.env*`, `.DS_Store`, and the designated licensed-font staging directory (`src/assets/fonts/`). Keep the trial fonts exclusively in the external archive and locally installed font libraries.
+   - `.gitignore`: start from the starters' file (`dist/`, `.astro/`, `node_modules/`, npm/yarn/pnpm logs, `.env`, `.env.production`, `.DS_Store`, `.idea/`) and add `.cloudflare/` (where `cf` writes build output and local state), `.env*` and the designated licensed-font staging directory (`src/assets/fonts/`). Keep the trial fonts exclusively in the external archive and locally installed font libraries.
 6. **Astro config:**
 
    ```js
+   // @ts-check
    import { defineConfig } from "astro/config";
    import sitemap from "@astrojs/sitemap";
 
@@ -155,8 +177,10 @@ Use `Images/` as the working source for all 44 gallery assets. The original 56 f
    });
    ```
 
+   The `// @ts-check` line comes from the starters. Phase 2 adds a `fonts` block here, in the same shape as `astro-blog` (see Phase 2, step 2).
+
 7. **Minimal pages:** a placeholder `index.astro` and `404.astro`. Run `npm run dev`, `npm run check`, `npm run build` and `npm run preview`.
-8. **Editor:** the Astro extension for VS Code.
+8. **Editor and agent files:** copy `.vscode/extensions.json` (recommends the Astro extension, `astro-build.astro-vscode`) and `.vscode/launch.json` from `astro-basic`, and `AGENTS.md` from the starters (it points coding agents to the Astro docs and to `astro dev --background`).
 
 **Exit criteria:** a fresh clone builds with `npm ci && npm run check && npm run build`, without any Cloudflare credentials.
 
@@ -168,15 +192,20 @@ Use `Images/` as the working source for all 44 gallery assets. The original 56 f
 
 ```
 .
+├── AGENTS.md                   from the starters
 ├── astro.config.mjs
 ├── cloudflare.config.ts        (Phase 4)
+├── package.json
+├── tsconfig.json
 ├── .nvmrc
+├── .vscode/                    extensions.json, launch.json (from the starters)
 ├── docs/reference/             screenshots (optional)
 ├── public/
 │   ├── _headers
 │   ├── _redirects
 │   ├── robots.txt
 │   ├── favicon.svg
+│   ├── favicon.ico
 │   └── videos/                 encoded animations (.mp4, .webm)
 └── src/
     ├── assets/
@@ -184,12 +213,14 @@ Use `Images/` as the working source for all 44 gallery assets. The original 56 f
     │   ├── about/portrait.jpg
     │   └── fonts/              ignored directory for licensed build-time .woff2 files
     ├── components/
+    │   ├── BaseHead.astro      meta tags, canonical, Open Graph, font, global CSS (as in astro-blog)
     │   ├── Header.astro
     │   ├── Grid.astro
     │   ├── ImageTile.astro
     │   └── VideoTile.astro
+    ├── consts.ts               site title and description (as in astro-blog)
     ├── data/home-grid.ts       tile order, alt text, image or video
-    ├── layouts/Base.astro
+    ├── layouts/Layout.astro    page shell (named as in astro-basic)
     ├── pages/
     │   ├── index.astro
     │   ├── about.astro
@@ -198,13 +229,15 @@ Use `Images/` as the working source for all 44 gallery assets. The original 56 f
     └── styles/global.css
 ```
 
+This follows the starters' layout: `astro-basic` for the page shell (`layouts/Layout.astro`, `pages/`, `public/` favicons), and `astro-blog` for site-wide metadata (`components/BaseHead.astro`, `consts.ts`, `styles/global.css` imported once in `BaseHead`). The blog template's `src/content.config.ts` and `src/content/` are added after launch for the project pages (section 10).
+
 ### Steps
 
 1. **Global CSS.** A small reset, plus custom properties for colours, spacing (15px page margin, 10px gap), border radius and the type scale. Use `clamp()` for the header size so it scales between phone and desktop. Add visible focus styles.
 2. **Font.** Install Scenery Unlicensed Trial Regular and Italic from `../assets/Tipografia/` on the local development computer. Only in Astro's development mode, apply `@font-face` definitions with `src: local("Scenery Unlicensed Trial Regular"), local("SceneryUnlicensedTrial-Regular")` for normal weight 400 and the corresponding `Scenery Unlicensed Trial Italic` / `SceneryUnlicensedTrial-Italic` names for italic weight 400. Use the same `--font-main` CSS property with a system fallback such as `Arial, Helvetica, sans-serif`. Keep the local-only CSS conditional on `import.meta.env.DEV` so even a local production build uses the public-safe fallback while the license is pending.
-   - After acquiring the web license and private storage permission, arrange for the supplied licensed WOFF2 files to be available in the ignored `src/assets/fonts/` directory at build time. Register them using Astro's Fonts API (local provider) and the existing CSS variable, with the `Font` component in `Base.astro`. Use the original licensed web files and supported font settings. A plain `@font-face` with `font-display: swap` and a measured preload is an alternative implementation.
+   - After acquiring the web license and private storage permission, arrange for the supplied licensed WOFF2 files to be available in the ignored `src/assets/fonts/` directory at build time. Register them with Astro's Fonts API in the same shape as `astro-blog`: in `astro.config.mjs`, `fonts: [{ provider: fontProviders.local(), name: "Scenery", cssVariable: "--font-main", fallbacks: ["Arial", "Helvetica", "sans-serif"], options: { variants: [ { src: ["./src/assets/fonts/scenery-regular.woff2"], weight: 400, style: "normal", display: "swap" }, { src: ["./src/assets/fonts/scenery-italic.woff2"], weight: 400, style: "italic", display: "swap" } ] } }]` (import `fontProviders` from `astro/config`), and `<Font cssVariable="--font-main" preload />` from `astro:assets` in `BaseHead.astro`. Use the original licensed web files and supported font settings. A plain `@font-face` with `font-display: swap` and a measured preload is an alternative implementation.
    - Keep fallback-only previews available during the licensing wait. After switching to licensed Scenery, repeat the typography, responsive layout and Lighthouse checks with the final licensed files. Verify that only authorized webfont files enter the build output.
-3. **Base layout.** `Base.astro` takes `title` and `description` props. It renders `<html lang="en">`, the meta tags, canonical URL, Open Graph tags, the font, `Header.astro` inside `<header><nav>`, and `<main>`.
+3. **Layout.** `layouts/Layout.astro` takes `title` and `description` props. It renders `<html lang="en">`, a `<head>` containing `BaseHead.astro`, then `Header.astro` inside `<header><nav>`, and `<main>`. `BaseHead.astro` follows `astro-blog`: it imports `styles/global.css`, and renders the charset and viewport tags, favicons, `<link rel="sitemap" href="/sitemap-index.xml">`, the generator tag, the `Font` component, the canonical URL, the title and description, and Open Graph and Twitter tags. Default title and description live in `src/consts.ts`. Leave out the blog's RSS link.
 4. **Prepare the gallery assets and home grid data.** Use the Phase 0 inventory and its `release_position` and `source_folder` fields to select the 44 launch items from `../assets/Images/`, including the two new Ver Aguas files. Copy or export web-ready stills into `src/assets/home/` and prepare the portrait from `../assets/Portrait/` in `src/assets/about/`. Follow the 2400 px long-side and JPEG quality guidelines above, and let Astro generate the final responsive variants at build time. Normalize the prepared asset names to lowercase, hyphen-separated, URL-safe descriptive file names. Remove the `+` from `miquelvila-lettering-boboli-squish+.mp4`, for example `miquelvila-lettering-boboli-squish.mp4`, and correct `reivsta` to `revista` in the editorial file name. Check for collisions and preserve a source-to-output mapping for future updates. Apply the same naming convention to videos and posters, while keeping the archive filenames intact. `src/data/home-grid.ts` exports a typed, ordered array. Each entry has `kind: "image" | "video"`, the imported image (or poster), the video file names, `alt` and an optional `credit`. Reordering the grid means editing only this file.
 5. **Grid layout.** `Grid.astro` uses CSS Grid:
    - `grid-template-columns: repeat(var(--cols), 1fr)`, `align-items: start`, `gap: var(--gap)`
@@ -417,7 +450,7 @@ Update `README.md` so either of you can work on the site without this plan:
 
 ## 10. After launch
 
-- **Project pages (7 or 8).** A `projects` content collection: one Markdown file per project in `src/content/projects/`, validated by a schema (title, year, client, cover, gallery, credits, order). One template, `src/pages/projects/[slug].astro`, renders them all, and matching home tiles become links.
+- **Project pages (7 or 8).** A `projects` content collection, set up like `astro-blog`'s `blog` collection: `src/content.config.ts` uses the `glob()` loader from `astro/loaders` and `z` from `astro/zod`, with one Markdown file per project in `src/content/projects/`, validated by a schema (title, year, client, cover via `image()`, gallery, credits, order). One template, `src/pages/projects/[slug].astro`, renders them all, and matching home tiles become links.
 - **Contact form.** Agree first on the fields, recipient, spam protection and privacy text. Then keep the pages static and add one on-demand route: install `@astrojs/cloudflare`, handle the form with an Astro Action, verify Cloudflare Turnstile, and send through an email API such as Resend (API key as a Worker secret). A hosted service such as Formspree is the no-server alternative.
 - **Analytics (optional).** Cloudflare Web Analytics: free, cookieless, no consent banner needed.
 - **Editing without Git (only if needed).** If Miquel wants to publish on his own, evaluate a Git-based CMS later. It isn't needed for the first release.
@@ -430,6 +463,8 @@ Update `README.md` so either of you can work on the site without this plan:
 - Keep the existing www canonical hostname, favicon, static gallery items and English content as defaults, unless Miquel requests a change during the visual review. All unused archive media are reserved for later work.
 
 ## 12. Sources
+
+- Reference starters: `~/Desktop/astro-basic` and `~/Desktop/astro-blog`, created with `npm create astro@latest` on 2026-12-19 (Astro 7.5.2, Vite 8.4.4, sharp 0.35.6)
 
 - [Cloudflare CLI (`cf`) 1.0 general availability](https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/) (recommended default CLI, 8 December 2026)
 - [Astro: Deploy to Cloudflare](https://docs.astro.build/en/guides/deploy/cloudflare/)
