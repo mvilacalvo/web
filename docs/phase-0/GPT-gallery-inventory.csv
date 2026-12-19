@@ -1,0 +1,49 @@
+tile,row,column,kind,status,release_position,source_folder,source_filename,source_width,source_height,source_colour_profile,source_colour_space,source_size_MiB,live_display_width_px,live_display_height_px,live_crop_cX,live_crop_cY,live_crop_cW,live_crop_cH,draft_alt,notes
+1,1,1,still,matched,1,Images,miquelvila-catalina-vinyl-cover.jpg,4200,4200,sRGB IEC61966-2.1,RGB,4.775,275,272,0,1,750,742,Catalina record sleeve with purple and gold artwork,
+2,1,2,still,matched,2,Images,miquelvila-editorial-etica-despiadado.jpg,839,1280,sRGB IEC61966-2.1,RGB,0.525,276,431,6,0,787,1229,Orange and blue cover of Ética del despiadado,
+3,1,3,animation,matched,3,Images,miquelvila-branding-liceu.gif,1684,2382,sRGB IEC61966-2.1,RGB,3.176,276,386,,,,,La força del Liceu animated season poster,Visual match; equal file size to live GIF; SHA-256 differs
+4,1,4,still,matched,4,Images,miquelvila-packaging-veraguas.png,1410,1896,<nil>,RGB,0.116,274,368,,,,,Ver Aguas green line drawing on pale paper,New source supplied by Miquel and confirmed visually against the existing tile; inspect untagged colour before export
+5,2,1,still,matched,5,Images,miquelvila-lettering-poster-modernobscuremusic.jpg,2937,4148,Adobe RGB (1998),RGB,10.763,275,385,0,3,500,700,Workshop La Habana poster for Modern Obscure Music,
+6,2,2,animation,matched,6,Images,miquelvila-branding-museupicasso-picassoconvida.gif,1415,2000,sRGB IEC61966-2.1,RGB,0.919,276,390,,,,,Casa Oberta Picasso Convida animated poster,SHA-256 identical to live GIF
+7,2,3,still,matched,7,Images,miquelvila-lettering-stanga3.jpg,2416,1531,Scanner Gray Profile,Gray,1.536,276,175,,,,,Black hand-lettering sketch for Stanga,
+8,2,4,still,matched,8,Images,miquelvila-branding-casabatllo-sonar.jpg,1241,1755,iMac,RGB,0.607,274,390,,,,,Music:Response poster for Casa Batlló and Sónar,Teal version
+9,3,1,still,matched,9,Images,miquelvila-editorial-mortals.jpg,1024,1365,Adobe RGB (1998),RGB,1.163,275,388,43,0,236,333,Red Mortals book on a dark leather surface,
+10,3,2,still,matched,10,Images,miquelvila-editorial-aprende-tu-rabia.jpg,839,1280,sRGB IEC61966-2.1,RGB,0.243,276,420,8,8,785,1194,Blue illustrated Ética del despiadado cover,
+11,3,3,still,probable match,11,Images,Taller57_Sentir1.jpg,3840,2160,sRGB IEC61966-2.1,RGB,2.515,276,285,8,0,484,500,Overlapping red and blue Sentir prints at Taller 57,Probable match to cropped landscape source; visually confirm. Other Taller 57 file is different framing.
+12,3,4,animation,matched,12,Images,miquelvila-lettering-teachpeople.gif,1319,1920,sRGB IEC61966-2.1,RGB,5.142,274,390,,,,,Animated hand-lettered Teach younger people poster,SHA-256 identical to live GIF
+13,4,1,still,excluded from first release,,,,,,,,,275,345,1,0,498,625,"Peace lettering in a nine-panel red, green, black and white collage","Different version: archive lettering-poster-peace.jpg shows four panels, not nine; Miquel confirmed omission from the first release on 19 December 2026"
+14,4,2,still,matched,13,Images,miquelvila-branding-macot.jpg,1500,1000,sRGB IEC61966-2.1,RGB,0.875,276,210,31,0,439,334,Close-up of black Macot garment with white label,
+15,4,3,still,matched,14,Images,miquelvila-branding-macot2.jpg,730,973,sRGB IEC61966-2.1,RGB,0.563,276,405,26,0,448,657,Person wearing black Macot graphic T-shirt,
+16,4,4,still,matched,15,Images,miquelvila-lettering-poster-primavera.jpg,2160,2160,sRGB IEC61966-2.1,RGB,0.964,274,315,33,0,435,500,Primavera poster with green and blue horizontal bands,
+17,5,1,still,probable match,16,Images,miquelvila-lettering-burriac2.jpg,2004,2440,sRGB IEC61966-2.1,RGB,3.206,275,375,55,16,691,942,White Castell de Burriac T-shirt photographed on grass,Probable match: source aspect ratio and crop comparison support burriac2 over burriac.jpg
+18,5,2,still,matched,17,Images,miquelvila-editorial-reivsta-racisme.jpg,2160,2937,sRGB IEC61966-2.1,RGB,5.446,276,375,0,120,1737,2360,Open magazine featuring red lettering about racism,Normalize reivsta to revista in prepared filename
+19,5,3,still,matched,18,Images,miquelvila-kanpai-casette.jpg,2108,2092,sRGB IEC61966-2.1,RGB,1.585,276,270,2,5,496,485,Kanpai cassette cover with monochrome artwork and track list,
+20,5,4,still,matched,19,Images,miquelvila-lettering-poster-moremoney.jpg,2250,3000,sRGB IEC61966-2.1,RGB,2.547,274,360,2,8,496,652,Red and black More Money poster leaning on a table,
+21,6,1,animation,matched,20,Images,miquelvila-catalina-lavs-festival.gif,1652,2500,sRGB IEC61966-2.1,RGB,1.138,275,390,,,,,Animated colourful abstract lettering poster for Lavs Festival,SHA-256 identical to live GIF; alternative MP4 differs
+22,6,2,still,matched,21,Images,miquelvila-packaging-veraguas2.jpg,3024,4032,Display P3,RGB,6.079,276,368,,,,,Ver Aguas bottle photograph with green illustrated label,New source supplied by Miquel and confirmed visually against the existing tile; convert Display P3 to sRGB preserving appearance during preparation
+23,6,3,still,matched,22,Images,miquelvila-object-hand-tufted-miedos.jpg,3478,4348,sRGB IEC61966-2.1,RGB,14.143,276,344,9,27,480,598,Colourful tufted object on a concrete surface,
+24,6,4,animation,excluded from first release,,,,,,,,,274,224,,,,,Honeymoon Updates animated lettering about love letters,Missing animation; live GIF captured externally; Miquel confirmed omission from the first release on 19 December 2026
+25,7,1,still,matched,23,Images,miquelvila-catalina-kanpati-vinyl-back.jpg,3000,3000,sRGB IEC61966-2.1,RGB,2.739,275,270,0,5,500,491,Kanpai record back cover with a track listing,
+26,7,2,still,matched,24,Images,miquelvila-lettering-lejos.jpg,3920,3920,Scanner RGB Profile,RGB,6.873,276,210,0,3,800,609,Black expressive lettering in an open sketchbook,Source shown cropped to landscape
+27,7,3,still,matched,25,Images,miquelvila-lettering-tired.png,942,1359,sRGB IEC61966-2.1,RGB,1.014,276,390,0,12,800,1130,Abstract black hand-lettering on a blue background,
+28,7,4,still,matched,26,Images,miquelvila-lettering-love.jpg,3494,4367,sRGB IEC61966-2.1,RGB,10.78,274,285,0,52,500,520,Framed geometric composition in an interior,
+29,8,1,still,matched,27,Images,miquelvila-lettering-stanga2.png,2250,2813,<nil>,RGB,0.119,275,360,24,0,1031,1350,Stanga lettering sketch on red and grey,
+30,8,2,still,matched,28,Images,miquelvila-lettering-stanga1.png,2250,2813,<nil>,RGB,0.201,275,360,,,,,Repeated Stanga lettering in three panels on red,
+31,8,3,still,matched,29,Images,miquelvila-branding-argentona-paretperpintar.jpg,1579,1902,sRGB IEC61966-2.1,RGB,1.083,276,390,116.48461538461538,0,1346.0307692307692,1902,Paret per pintar street poster in Argentona,
+32,8,4,still,matched,30,Images,miquelvila-lettering-volver.jpg,1600,2000,Scanner RGB Profile,RGB,2.389,275,360,,,,,White expressive Volver lettering on dark blue,
+33,9,1,still,matched,31,Images,miquelvila-catalina-kanpai-vinylcover.jpg,4200,4200,sRGB IEC61966-2.1,RGB,2.042,275,275,,,,,Kanpai record artwork with a black and white image,
+34,9,2,still,matched,32,Images,miquelvila-poster-tienda-campana.png,4878,6898,sRGB IEC61966-2.1,RGB,6.287,276,375,0,26,770,1046,Black line drawing of a tree and stone,Transparent PNG; composite over white to see the artwork
+35,9,3,still,matched,33,Images,miquelvila-lettering-poster-peace1.jpg,5052,7192,Generic RGB Profile,RGB,5.412,276,390,0,4,800,1130,Abstract blue and yellow Peace artwork over dark red,
+36,9,4,still,matched,34,Images,miquelvila-lettering-poster-peace3.jpg,5093,7232,Generic RGB Profile,RGB,10.315,274,390,1,0,798,1136,"Green, grey and blue abstract Peace composition",
+37,10,1,still,matched,35,Images,miquelvila-catalina-tshirt.jpg,808,1078,c2,RGB,0.189,275,300,41,0,417,455,Black Catalina T-shirt with white hand-crafted electronic music lettering,
+38,10,2,still,matched,36,Images,miquelvila-branding-fmargentona-argentona.webp,719,937,<nil>,RGB,0.207,276,360,0,12,800,1043,Festa Major de Sant Julià 2024 poster in Argentona,
+39,10,3,still,matched,37,Images,miquelvila-lalola-exposicio.jpg,3221,4352,sRGB IEC61966-2-1 black scaled,RGB,2.587,275,360,0,16,750,982,Person holding illustrated work at La Lola exhibition,
+40,10,4,still,matched,38,Images,miquelvila-editorial-taurus-tensionysentido3.jpg,2160,2160,sRGB IEC61966-2.1,RGB,1.53,274,270,0,7,1000,985,Dark green Tensión y sentido book covers on black,Version 3 matches the black margin
+41,11,1,still,matched,39,Images,miquelvila-editorial-debate-fundeu-1001cosassobreespanol.jpg,807,1077,sRGB IEC61966-2.1,RGB,0.195,275,315,32,0,437,500,Cover of 1001 cosas sobre el español with coloured circles,
+42,11,2,still,matched,40,Images,miquelvila-illustracio-plantes.png,1448,1988,sRGB IEC61966-2.1,RGB,0.887,274,375,0,2,800,1095,Red and cream illustration with abstract plant shapes,
+43,11,3,still,matched,41,Images,miquelvila-musiccover-margarida.jpg,2161,2161,sRGB IEC61966-2.1,RGB,0.681,275,285,9,0,482,500,Yellow Margarida music cover,
+44,11,4,still,matched,42,Images,miquelvila-lettering-irati.png,5574,7884,sRGB IEC61966-2.1,RGB,7.4,276,420,1,0,797,1213,Three repetitions of expressive black Irati lettering,Transparent PNG; composite over white to see the artwork
+45,12,1,still,excluded from first release,,,,,,,,,275,255,70,0,359,333,Red room with pendant lights and a long table,Missing; Miquel confirmed omission from the first release on 19 December 2026
+46,12,2,animation,excluded from first release,,,,,,,,,276,390,,,,,Final curs DJs del Clap animated concert poster,Missing animation; live GIF captured externally; Miquel confirmed omission from the first release on 19 December 2026
+47,12,3,still,excluded from first release,,,,,,,,,276,270,0,9,800,783,Pink and black 3WA Oporto/PT 2020 002 poster,Missing; Miquel confirmed omission from the first release on 19 December 2026
+48,12,4,still,matched,43,Images,miquelvila-lettering-sketchbook-jazz.webp,714,626,<nil>,RGB,0.037,274,240,0,10,833,730,Black geometric lettering on an open sketchbook,
