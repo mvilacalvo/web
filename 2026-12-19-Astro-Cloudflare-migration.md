@@ -20,9 +20,9 @@ The first release recreates today's home and About pages with a layout that work
 | Styling | Plain CSS with custom properties, scoped in `.astro` components | Bespoke design, little CSS, no extra dependency |
 | Images | Astro `Picture` with AVIF and WebP, formats confirmed by visual comparison | Automatic `srcset`, sizes, width and height |
 | Animations | Muted, looping `<video>` (MP4 and WebM) instead of GIF | Several times smaller; recommended by Lighthouse |
-| Font | Astro Fonts API, local provider, WOFF2 | Self-hosted, preloaded, fallback metrics |
+| Font | Scenery trial via locally installed fonts for development, licensed WOFF2 via Astro Fonts API for publication | Match the intended typography locally while awaiting the web license |
 | Runtime | Node 24 LTS, exact version pinned; npm, exact version pinned | Identical local and CI builds |
-| Repository | GitHub, `main` is production, work on branches | Already in place |
+| Repository | Public GitHub repository, `main` is production, work on branches | Keep the current visibility and source-control workflow |
 | Hosting | Cloudflare Workers with static assets, Free plan | Cloudflare's recommended product for new static sites; static requests are free and unlimited |
 | CI/CD | Cloudflare Workers Builds (Git integration) | Build and deploy on push, previews for branches, no tokens in GitHub |
 | CLI and config | `cf` 1.x with `cloudflare.config.ts` | Cloudflare's recommended default CLI since `cf` 1.0 (8 December 2026); used by Astro's Cloudflare guide |
@@ -70,7 +70,7 @@ Miquel's assets are available at `/Users/albert/Webs/miquelvila/assets` (`../ass
 | `Tipografia/` | `for-sceneryunlicensedtrial-regular.otf` and `for-sceneryunlicensedtrial-italic.otf`. Both filenames identify trial fonts. A licensed webfont or an approved alternative is required before launch. |
 | `SVG/` | `Shuffle.ai` (Adobe Illustrator source). Inspect its purpose and obtain or export the corresponding SVG if that artwork is needed on the website. |
 
-Use `Images/` as the working source for all 43 gallery assets. The original 56 files had been verified as byte-identical in the former duplicate `MaterialAlta/` folder. Use the `source_folder` in the gallery inventory to select each file. Keep the existing source archive available for future changes. The implementation and Cloudflare builds must use the prepared assets committed to the repository, without absolute paths, symlinks to `../assets` or access to the archive on either collaborator's computer.
+Use `Images/` as the working source for all 43 gallery assets. The original 56 files had been verified as byte-identical in the former duplicate `MaterialAlta/` folder. Use the `source_folder` in the gallery inventory to select each file. Keep the existing source archive available for future changes. The implementation and Cloudflare builds must use the prepared artwork committed to the repository, without absolute paths, symlinks to `../assets` or access to the archive on either collaborator's computer. Commercial font files are supplied separately through the approved private build workflow described below.
 
 ### Asset verification and remaining inputs
 
@@ -82,10 +82,11 @@ Use `Images/` as the working source for all 43 gallery assets. The original 56 f
 - [x] About portrait file received.
 - [ ] Confirm the exact wording of the portrait credit and all collaboration or photography credits.
 - [x] Inspect the live site's CSS, font requests and font metadata. Both published WOFFs identify themselves as Scenery Unlicensed Trial Regular and Italic, matching the family and styles supplied in the archive. Confirm with Miquel whether he holds a separate paid web license.
-- [ ] **Font licensing is a launch requirement.** Obtain the foundry-supplied licensed WOFF2 or WOFF files and confirm self-hosting and repository permissions. Formagari prohibits conversion of its licensed fonts and redistribution through public online storage. The existing GitHub repository is public, so agree a permitted private repository or build asset delivery workflow before importing these fonts. If the intended typeface cannot be licensed in time, obtain Miquel's approval for an alternative with appropriate web usage rights. Use a temporary CSS system-font stack such as `Arial, Helvetica, sans-serif` for development and previews until the typography is resolved. The supplied trial files must remain outside the repository and public deployment.
+- [x] **Development font decision.** Albert and Miquel will keep the GitHub repository public. Miquel intends to purchase the Scenery web license soon. In the meantime, install the supplied trial OTFs locally for design evaluation and use CSS `local()` references in Astro's development mode, with a system-font fallback. The trial binaries remain in `../assets/Tipografia/` and local font libraries. Cloudflare previews and all published builds use the fallback until authorized webfonts are available.
+- [ ] **Font licensing is a launch requirement.** Obtain the foundry-supplied licensed Scenery Regular and Italic WOFF2 or WOFF files. Confirm self-hosting and private CI asset delivery permissions with Formagari, whose [license terms](https://formagari.com/eula) restrict conversion and public storage of font files. Configure an approved authenticated private build asset delivery workflow that supplies these fonts to Cloudflare Builds without committing them to public Git history. If the license is delayed past launch, use an alternative with appropriate web usage rights and Miquel's approval.
 - [ ] Obtain or confirm the complete About page text and lists, including any supplementary text.
 - [ ] Prepare alt text for each selected tile, including the project name and a description where needed.
-- [ ] Keep source/master files in the external archive and commit only the web-ready image sources, encoded videos, posters and licensed webfonts needed for reproducible builds.
+- [ ] Keep source/master files in the external archive and commit only web-ready image sources, encoded videos and posters needed for reproducible builds. Obtain the commercially licensed fonts separately through the approved private build workflow.
 
 ### Reference and baseline
 
@@ -138,7 +139,7 @@ Use `Images/` as the working source for all 43 gallery assets. The original 56 f
 5. **Config files:**
    - `tsconfig.json` extending `astro/tsconfigs/strict`
    - `.prettierrc` with `{ "plugins": ["prettier-plugin-astro"] }`, and a `.prettierignore` for `dist/`, media and the plan documents
-   - `.gitignore` with `node_modules/`, `dist/`, `.astro/`, `.cloudflare/` (where `cf` writes build output and local state), `.env*`, `.DS_Store`
+   - `.gitignore` with `node_modules/`, `dist/`, `.astro/`, `.cloudflare/` (where `cf` writes build output and local state), `.env*`, `.DS_Store`, and the designated licensed-font staging directory (`src/assets/fonts/`). Keep the trial fonts exclusively in the external archive and locally installed font libraries.
 6. **Astro config:**
 
    ```js
@@ -181,7 +182,7 @@ Use `Images/` as the working source for all 43 gallery assets. The original 56 f
     ├── assets/
     │   ├── home/               39 still images and four video posters
     │   ├── about/portrait.jpg
-    │   └── fonts/              .woff2 files
+    │   └── fonts/              ignored directory for licensed build-time .woff2 files
     ├── components/
     │   ├── Header.astro
     │   ├── Grid.astro
@@ -200,7 +201,9 @@ Use `Images/` as the working source for all 43 gallery assets. The original 56 f
 ### Steps
 
 1. **Global CSS.** A small reset, plus custom properties for colours, spacing (15px page margin, 10px gap), border radius and the type scale. Use `clamp()` for the header size so it scales between phone and desktop. Add visible focus styles.
-2. **Font.** Begin development with the temporary system-font stack from Phase 0. Once the intended licensed webfont or an approved alternative is available, prepare authorized WOFF2 variants in `src/assets/fonts/`. Register the font with the Fonts API in `astro.config.mjs` using the local provider, pointing at the WOFF2 files, with a CSS variable such as `--font-main`. Add the `Font` component in `Base.astro`. Check the exact config shape in Astro's Fonts docs for the installed version. A plain `@font-face` with `font-display: swap` and one preload is the implementation fallback. Repeat typography and layout checks after the final font choice.
+2. **Font.** Install Scenery Unlicensed Trial Regular and Italic from `../assets/Tipografia/` on the local development computer. Only in Astro's development mode, apply `@font-face` definitions with `src: local("Scenery Unlicensed Trial Regular"), local("SceneryUnlicensedTrial-Regular")` for normal weight 400 and the corresponding `Scenery Unlicensed Trial Italic` / `SceneryUnlicensedTrial-Italic` names for italic weight 400. Use the same `--font-main` CSS property with a system fallback such as `Arial, Helvetica, sans-serif`. Keep the local-only CSS conditional on `import.meta.env.DEV` so even a local production build uses the public-safe fallback while the license is pending.
+   - After acquiring the web license and private storage permission, arrange for the supplied licensed WOFF2 files to be available in the ignored `src/assets/fonts/` directory at build time. Register them using Astro's Fonts API (local provider) and the existing CSS variable, with the `Font` component in `Base.astro`. Use the original licensed web files and supported font settings. A plain `@font-face` with `font-display: swap` and a measured preload is an alternative implementation.
+   - Keep fallback-only previews available during the licensing wait. After switching to licensed Scenery, repeat the typography, responsive layout and Lighthouse checks with the final licensed files. Verify that only authorized webfont files enter the build output.
 3. **Base layout.** `Base.astro` takes `title` and `description` props. It renders `<html lang="en">`, the meta tags, canonical URL, Open Graph tags, the font, `Header.astro` inside `<header><nav>`, and `<main>`.
 4. **Prepare the gallery assets and home grid data.** Use the Phase 0 inventory and its `release_position` and `source_folder` fields to select the 43 launch items from `../assets/Images/`, including the two new Ver Aguas files. Copy or export web-ready stills into `src/assets/home/` and prepare the portrait from `../assets/Portrait/` in `src/assets/about/`. Follow the 2400 px long-side and JPEG quality guidelines above, and let Astro generate the final responsive variants at build time. Normalize the prepared asset names to lowercase, hyphen-separated, URL-safe descriptive file names. Remove the `+` from `miquelvila-lettering-boboli-squish+.mp4`, for example `miquelvila-lettering-boboli-squish.mp4`, and correct `reivsta` to `revista` in the editorial file name. Check for collisions and preserve a source-to-output mapping for future updates. Apply the same naming convention to videos and posters, while keeping the archive filenames intact. `src/data/home-grid.ts` exports a typed, ordered array. Each entry has `kind: "image" | "video"`, the imported image (or poster), the video file names, `alt` and an optional `credit`. Reordering the grid means editing only this file.
 5. **Grid layout.** `Grid.astro` uses CSS Grid:
@@ -321,6 +324,8 @@ Record the results next to the Readymag baseline.
 
    Running `astro check` in the build command means a type error stops the deploy. Check the build log once to confirm the pinned Node and npm versions were used.
 
+   **Licensed webfonts with a public repository.** Initially the Cloudflare build uses the system-font fallback and requires no font credentials. After Miquel obtains the web license, confirm a permitted private asset storage/CI workflow with Formagari. Add a pre-build retrieval step for the original licensed WOFF2 files using scoped credentials stored in Cloudflare's build secrets. Stage the files in the ignored `src/assets/fonts/` directory. Keep downloads, private URLs where required, and credentials out of Git and build-log output. Once the licensed font is enabled for production, a missing or failed font retrieval must fail that build before deployment. Verify licensed media access, clean-checkout builds, and absence of trial font files from `dist/` and all preview deployments.
+
    **Build only once on preview branches.** Workers Builds runs the build command on every branch, and `cf previews deploy` runs its own build in preview mode. As written, preview branches would build twice, which is slower but still correct. On the first preview build, check the log and pick whichever of these works with the installed `cf`:
    - `npx cf previews deploy --prebuilt`, if that flag exists, so the preview reuses the build command's output; or
    - set the build command to just `npm run check`, the deploy command to `npx cf deploy` (without `--prebuilt`), and the preview command to `npx cf previews deploy`, so each command does its own single build.
@@ -344,7 +349,7 @@ Record the results next to the Readymag baseline.
 
 **Result:** www.miquelvila.cc served by the new site, with no downtime. The DNS move and the host switch are separate steps, so each can be checked and undone on its own.
 
-Before switching the live domain, confirm that Miquel has approved the production typography and that any bundled font files have the required web and repository permissions. Use the approved alternative if the intended font cannot be licensed.
+Before switching the live domain, confirm that Miquel has approved the production typography, obtained the appropriate web license, and that the authenticated private asset delivery workflow succeeds from a clean Cloudflare build. Use the approved, appropriately licensed alternative if the intended font cannot be licensed in time.
 
 ### Step A: Move DNS to Cloudflare (site still on Readymag)
 
@@ -407,7 +412,7 @@ Update `README.md` so either of you can work on the site without this plan:
 - Checks before committing: `npm run check`, `npm run format:check`, `npm run build`.
 - Publishing: branch, push, review the preview URL (send it to Miquel), merge to `main`.
 - Where the Cloudflare settings live (`cloudflare.config.ts`, `_headers`, `_redirects`, the dashboard), how to read a failed build log, and how to roll back.
-- Where the source asset archive (`../assets`, with `Images/` as the selected media source), licensed font files and DNS backup are kept, and which prepared files must be committed so the build works from a fresh clone.
+- Where the source asset archive (`../assets`, with `Images/` as the selected media source) and DNS backup are kept, which prepared artwork files must be committed, how to install the local Scenery trial fonts for evaluation, and how the licensed WOFF2 files are supplied securely to Cloudflare Builds once available.
 
 ## 10. After launch
 
@@ -420,7 +425,7 @@ Update `README.md` so either of you can work on the site without this plan:
 
 - Keep `www.miquelvila.cc` as the main address? This plan assumes yes.
 - English only, or Catalan or Spanish versions later? Planning for i18n now is cheaper than adding it later.
-- Which typeface is currently used, can it be licensed for the new site, and which fallback does Miquel approve if the intended font is unavailable?
+- Miquel intends to purchase the Scenery web license. Confirm the licensed WOFF2 delivery and permitted private build-time storage workflow, or his approved alternative if the license is delayed past launch.
 - Which Lavs Festival animation should be published? Are the two extra Boboli videos intended for future project pages or approved additions to the first gallery release?
 - Should tiles link anywhere before project pages exist? Today they don't.
 - Should animations autoplay as they do today, or start only on hover or tap?
@@ -442,3 +447,5 @@ Update `README.md` so either of you can work on the site without this plan:
 - [web.dev: Optimize LCP](https://web.dev/articles/optimize-lcp)
 - [web.dev: Lazy-loading video](https://web.dev/articles/lazy-loading-video)
 - [web.dev: Replace animated GIFs with video](https://web.dev/articles/replace-gifs-with-videos)
+
+- [Formagari EULA](https://formagari.com/eula) (local trial evaluation, published webfont licensing and storage restrictions)
